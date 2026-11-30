@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İngilis dili A2 Lüğət Testi</title>
+<style>
+:root{--bg:#eaf0f6;--card:#fff;--ink:#14213d;--mute:#5d6b82;--line:#d3dce8;--acc:#2a6fdb;--ok:#17855c;--okbg:#e0f4ea;--bad:#c63a3a;--badbg:#fbe5e5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1726;--card:#18233a;--ink:#e8eefb;--mute:#97a6c2;--line:#2b3a58;--acc:#6aa2ff;--ok:#4fd1a0;--okbg:#12362b;--bad:#ff8080;--badbg:#3d1d22}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1726;--card:#18233a;--ink:#e8eefb;--mute:#97a6c2;--line:#2b3a58;--acc:#6aa2ff;--ok:#4fd1a0;--okbg:#12362b;--bad:#ff8080;--badbg:#3d1d22}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.5}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.3rem;margin:4px 0 14px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:.9rem;margin:8px 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 20px}
+.q{color:var(--mute);margin:0 0 6px}
+.word{font-size:2.4rem;font-weight:700;margin:0 0 20px;letter-spacing:-.5px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:1.05rem;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.btn{font:inherit;font-weight:700;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 22px;cursor:pointer}
+[data-theme="dark"] .btn{color:#0f1726}
+.next{margin-top:8px;display:none}
+.score{font-size:4rem;font-weight:700;margin:0;line-height:1.1}
+.score small{font-size:1.4rem;color:var(--mute)}
+.stats{display:flex;gap:10px;margin:16px 0}
+.stats div{flex:1;border-radius:10px;padding:10px;text-align:center}
+.stats b{display:block;font-size:1.5rem}
+.s-ok{background:var(--okbg);color:var(--ok)}.s-bad{background:var(--badbg);color:var(--bad)}
+.rev{margin:0;padding:0;list-style:none}
+.rev li{padding:10px 0;border-top:1px solid var(--line)}
+.rev span{color:var(--bad)}.rev b{color:var(--ok)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>İngilis dili A2 Lüğət Testi</h1>
+<div id="quiz">
+  <div class="bar"><i id="bar"></i></div>
+  <div class="meta"><span id="pos">Sual 1 / 50</span><span id="sc">Düz: 0</span></div>
+  <div class="card">
+    <p class="q">Bu sözün Azərbaycanca mənası nədir?</p>
+    <p class="word" id="word"></p>
+    <div id="opts"></div>
+    <button class="btn next" id="next">Növbəti sual</button>
+  </div>
+</div>
+<div id="result" class="hide">
+  <div class="card">
+    <p class="q">Test bitdi. Nəticən:</p>
+    <p class="score"><span id="fs">0</span><small> / 50</small></p>
+    <p id="msg"></p>
+    <div class="stats"><div class="s-ok"><b id="cok">0</b>düz</div><div class="s-bad"><b id="cbad">0</b>səhv</div><div><b id="cpc">0%</b>uğur</div></div>
+    <h2 style="font-size:1.05rem">Səhv etdiyin sözlər</h2>
+    <ul class="rev" id="rev"></ul>
+    <button class="btn" id="again" style="margin-top:16px">Testi yenidən başla</button>
+  </div>
+</div>
+</main>
+<script>
+var D=[["borrow", "borc almaq", "borc vermək", "oğurlamaq", "satın almaq"],
+["lend", "borc vermək", "borc almaq", "itirmək", "tapmaq"],
+["cheap", "ucuz", "bahalı", "böyük", "köhnə"],
+["expensive", "bahalı", "ucuz", "sürətli", "qısa"],
+["weather", "hava", "fəsil", "saat", "külək"],
+["ticket", "bilet", "pasport", "xəritə", "çanta"],
+["luggage", "baqaj", "bilet", "otel", "xəritə"],
+["arrive", "çatmaq", "ayrılmaq", "gözləmək", "geri qayıtmaq"],
+["leave", "tərk etmək", "çatmaq", "qalmaq", "başlamaq"],
+["visit", "ziyarət etmək", "unutmaq", "satmaq", "çağırmaq"],
+["airport", "hava limanı", "avtovağzal", "liman", "stansiya"],
+["customer", "müştəri", "qonşu", "müəllim", "həkim"],
+["delicious", "ləzzətli", "acı", "soyuq", "duzlu"],
+["break", "sındırmaq", "etmək", "açmaq", "daşımaq"],
+["busy", "məşğul", "tənbəl", "boş", "yorğun"],
+["empty", "boş", "dolu", "təmiz", "çirkli"],
+["enough", "kifayət qədər", "çox", "az", "heç"],
+["forget", "unutmaq", "xatırlamaq", "öyrənmək", "itirmək"],
+["remember", "xatırlamaq", "unutmaq", "tapmaq", "saymaq"],
+["invite", "dəvət etmək", "rədd etmək", "ziyarət etmək", "qatılmaq"],
+["neighbour", "qonşu", "qonaq", "müştəri", "qohum"],
+["dangerous", "təhlükəli", "təhlükəsiz", "sakit", "asan"],
+["safe", "təhlükəsiz", "təhlükəli", "ağır", "qaranlıq"],
+["improve", "yaxşılaşdırmaq", "pozmaq", "azaltmaq", "dayandırmaq"],
+["decide", "qərar vermək", "toplamaq", "gecikdirmək", "gözləmək"],
+["believe", "inanmaq", "şübhələnmək", "sevmək", "istəmək"],
+["wonderful", "möhtəşəm", "dəhşətli", "darıxdırıcı", "qəribə"],
+["boring", "darıxdırıcı", "maraqlı", "gülməli", "həyəcanlı"],
+["exciting", "həyəcanverici", "darıxdırıcı", "yorucu", "sakit"],
+["prefer", "üstün tutmaq", "tövsiyə etmək", "gözləmək", "hazırlamaq"],
+["receive", "qəbul etmək", "göndərmək", "vermək", "zəng etmək"],
+["guest", "qonaq", "qonşu", "işçi", "əcnəbi"],
+["library", "kitabxana", "kitab mağazası", "məktəb", "muzey"],
+["pharmacy", "aptek", "xəstəxana", "mağaza", "bank"],
+["lazy", "tənbəl", "zəhmətkeş", "cəsur", "nəzakətli"],
+["polite", "nəzakətli", "kobud", "utancaq", "əsəbi"],
+["shy", "utancaq", "cəsur", "gülməli", "kobud"],
+["homework", "ev tapşırığı", "imtahan", "dərs", "qiymət"],
+["exam", "imtahan", "tapşırıq", "tətil", "dərs"],
+["wallet", "pulqabı", "çanta", "açar", "saat"],
+["tired", "yorğun", "ac", "kədərli", "xəstə"],
+["climb", "dırmanmaq", "tullanmaq", "üzmək", "qaçmaq"],
+["cook", "yemək bişirmək", "yemək yemək", "qab yumaq", "alış-veriş etmək"],
+["repair", "təmir etmək", "rəngləmək", "sındırmaq", "təmizləmək"],
+["early", "tez", "gec", "sürətli", "yavaş"],
+["usually", "adətən", "heç vaxt", "bəzən", "nadir hallarda"],
+["never", "heç vaxt", "həmişə", "bəzən", "adətən"],
+["crowded", "izdihamlı", "sakit", "geniş", "qaranlıq"],
+["pocket", "cib", "qol", "yaxa", "kəmər"],
+["dirty", "çirkli", "təmiz", "yeni", "nəm"]];
+var $=function(i){return document.getElementById(i)};
+var order,i,score,wrong,locked;
+function shuf(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function start(){order=shuf(D);i=0;score=0;wrong=[];$("quiz").classList.remove("hide");$("result").classList.add("hide");show()}
+function show(){
+  var q=order[i];locked=false;
+  $("word").textContent=q[0];
+  $("pos").textContent="Sual "+(i+1)+" / 50";
+  $("sc").textContent="Düz: "+score;
+  $("bar").style.width=(i/50*100)+"%";
+  $("next").style.display="none";
+  $("next").textContent=i===49?"Nəticəyə bax":"Növbəti sual";
+  var box=$("opts");box.innerHTML="";
+  shuf(q.slice(1)).forEach(function(o){
+    var b=document.createElement("button");b.className="opt";b.textContent=o;
+    b.onclick=function(){pick(b,o)};box.appendChild(b)});
+}
+function pick(btn,o){
+  if(locked)return;locked=true;
+  var q=order[i];
+  [].forEach.call($("opts").children,function(b){b.disabled=true;if(b.textContent===q[1])b.classList.add("ok")});
+  if(o===q[1]){score++}else{btn.classList.add("bad");wrong.push([q[0],o,q[1]])}
+  $("sc").textContent="Düz: "+score;
+  $("next").style.display="inline-block";$("next").focus();
+}
+function finish(){
+  $("quiz").classList.add("hide");$("result").classList.remove("hide");
+  $("fs").textContent=score;$("cok").textContent=score;$("cbad").textContent=50-score;
+  $("cpc").textContent=Math.round(score/50*100)+"%";
+  var m=score>=45?"Əla! A2 sözlərini çox yaxşı bilirsən."
+    :score>=35?"Çox yaxşı! Kiçik boşluqları təkrar edərək doldura bilərsən."
+    :score>=25?"Yaxşı gedirsən. Səhv etdiyin sözləri təkrar et."
+    :"Bir az da çalışmaq lazımdır. Aşağıdakı sözləri təkrar edib testi yenidən həll et.";
+  $("msg").textContent=m;
+  var r=$("rev");r.innerHTML="";
+  if(!wrong.length){r.innerHTML="<li>Heç səhvin yoxdur!</li>"}
+  wrong.forEach(function(w){var li=document.createElement("li");
+    li.innerHTML="<strong></strong>: sənin cavabın <span></span>, düzgünü <b></b>";
+    li.children[0].textContent=w[0];li.children[1].textContent=w[1];li.children[2].textContent=w[2];r.appendChild(li)});
+  window.scrollTo(0,0);
+}
+$("next").onclick=function(){if(i===49){finish()}else{i++;show()}};
+$("again").onclick=start;
+start();
+</script>
+</body>
+</html>
