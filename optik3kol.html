@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8"><title>Optik Veriliş Sistemləri – Kollokvium 3</title>
+<meta name="claude:search" content="Azərbaycan dilində 39 sualdan ibarət test tətbiqi: optik veriliş sistemləri, optik gücləndiricilər, fotodiodlar. Açıq rəngli dizayn, səs effektləri, ipucu və nəticə səhifəsi var. Quiz kimi işləyir.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--tx:#1d2433;--mu:#6b7690;--ac:#3b6cf6;--ok:#1f9d57;--okb:#e6f7ee;--no:#d93b3b;--nob:#fdeaea;--bd:#dfe5f1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#f6f8fc}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:18px;margin:0 0 4px}.sub{color:var(--mu);font-size:13px}
+.bar{height:6px;background:var(--bd);border-radius:9px;margin:12px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);transition:.3s}
+.grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.grid button{width:34px;height:34px;border:1px solid var(--bd);background:#fff;border-radius:8px;cursor:pointer;font-size:13px;color:var(--tx)}
+.grid .cur{outline:2px solid var(--ac)}.grid .ok{background:var(--okb);border-color:var(--ok)}.grid .no{background:var(--nob);border-color:var(--no)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(40,60,120,.07)}
+.q{font-size:18px;font-weight:600;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border:1.5px solid var(--bd);background:#fff;border-radius:12px;font:inherit;color:var(--tx);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ac);background:#f1f5ff}
+.opt.ok{background:var(--okb);border-color:var(--ok)}.opt.no{background:var(--nob);border-color:var(--no)}
+.hint{margin-top:12px;padding:10px 14px;border:1.5px dashed var(--ac);border-radius:12px;background:#f1f5ff;color:var(--ac);cursor:pointer;font-size:14px}
+.hint.on{color:var(--tx);border-style:solid}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.btn{padding:10px 18px;border-radius:10px;border:0;background:var(--ac);color:#fff;font:inherit;cursor:pointer}
+.btn.g{background:#e8edf8;color:var(--tx)}.btn:disabled{opacity:.4;cursor:default}
+.note{font-size:12px;color:var(--mu);margin-top:8px}
+.score{font-size:42px;font-weight:700;color:var(--ac)}
+.er{padding:12px;border:1px solid var(--bd);border-radius:12px;margin:10px 0;background:#fff}.er b{display:block}
+.er .a{color:var(--no)}.er .c{color:var(--ok)}
+</style></head><body><div class="w">
+<h1>Optik Veriliş Sistemləri – Kollokvium 3</h1><div class="sub" id="st"></div>
+<div class="bar"><i id="pb"></i></div><div class="grid" id="g"></div><div id="m"></div></div>
+<script>
+// sual | düzgün | yanlış1 | yanlış2 | yanlış3
+const D=[
+"Fotodiodda n-oblastın qalınlığı nə məqsədlə nazik götürülür?|İşığın udulmadan p-n keçid oblastına çatması üçün|Cərəyanın gücünü artırmaq üçün|Diffuziya cərəyanını artırmaq üçün|Cihazın qiymətini azaltmaq üçün",
+"Go(ω) = Pçx(ω) / Pgir(ω) düsturu nəyi ifadə edir?|Optik gücləndirici əmsalını|Optik modulyasiya dərinliyini|Zəifləmə əmsalını|Dispersiya əmsalını",
+"Dispersiya lifin uzunluğu ilə necə dəyişir və necə verilir?|Lifin uzunluğu ilə artır, 1 km-ə görə verilir|Lifin uzunluğu ilə azalır, 1 km-ə görə verilir|Uzunluqdan asılı deyil, 1 m-ə görə verilir|Lifin uzunluğu ilə artır, 1 m-ə görə verilir",
+"Xarici optik modulyatorun iş prinsipləri hansı fiziki effektlərə əsaslanır?|Elektrooptik və akustooptik effektlərə|Yalnız termik effektlərə|Lazerin pump cərəyanının dəyişməsinə|Reley səpilməsinə",
+"EDFA optik gücləndiricisinin əsas üstünlüklərindən biri hansıdır?|Paylayıcıdan asılı olmayan gücləndirici xassə|Yüksək küy səviyyəsi|Yalnız 1310 nm-də işləməsi|Elektrik siqnalına çevirmə tələbi",
+"Yarımkeçirici optik gücləndiricilər öz aralarında hansı növlərə ayrılır?|Hərəkətli dalğa və rezonans|Yalnız Raman və Brillouin|Aktiv və passiv|Xətt və güc gücləndiriciləri",
+"Xromatik dispersiyanın material dispersiyası hissəsi nə ilə yaranır?|Spektrin enli olması hesabına|Lifin əyilməsi hesabına|Modlar arasında gecikmə hesabına|Lifin nüvə diametri hesabına",
+"Güc gücləndiriciləri harada quraşdırılır və nə üçün istifadə olunur?|Ötürücünün çıxışında quraşdırılır və verilişin çıxış gücünü artırır|Qəbuledicinin girişində quraşdırılır, həssaslığı artırır|Xəttin ortasında quraşdırılır, zəifləməni kompensasiya edir|Modulyatordan əvvəl quraşdırılır, küyü azaldır",
+"Fotodiodun iş prinsipi hansı effektə əsaslanır?|Fotoqəbuledici|Elektrooptik effekt|Raman səpilməsi|Faradey effekti",
+"Aşağıdakılardan hansı optik gücləndiricilərin əsas parametrlərinə daxil deyil?|Lifin xromatik dispersiyası|Mühitin gücləndirmə əmsalı|Doyma gücü|Amplituda-dalğa xarakteristikası",
+"Çoxmodlu optik lif üçün lövhədə göstərilən dalğa uzunluğu və zəifləmə əmsalı hansıdır?|850 nm və 3 dB/km|1310 nm və 0,35 dB/km|1550 nm və 0,2 dB/km|1625 nm və 0,25 dB/km",
+"Optik gücləndiricilərin əsas iş prinsipi nədən ibarətdir?|Optik siqnalı elektrik siqnalına çevirmədən gücləndirmə təmin edir|Siqnalı əvvəlcə elektrikə çevirib gücləndirir|Siqnalın dalğa uzunluğunu dəyişir|Siqnalı regenerasiya edib yenidən formalaşdırır",
+"İlkin optik gücləndiricilər hansı tələbi təmin etməlidir?|Yüksək dərəcədə gücləndirmək, minimum qiymət – minimum həssaslıq|Aşağı gücləndirmə, yüksək küy səviyyəsi|Yalnız yüksək doyma gücü|Geniş dispersiya kompensasiyası",
+"Xarici optik modulyator əsasında qurulan lifli rabitə xətlərində bir kanalda veriliş sürəti və xətt uzunluğu nə qədərdir?|10 Qbit/s, 100 km|100 Mbit/s, 10 km|1 Qbit/s, 1000 km|2 Mbit/s, 5 km",
+"Erbium elementi qarışdırılmış optik gücləndirici (EDFA) hansı ildə nümayiş etdirilmişdir?|1987|1960|1975|1993",
+"Dalğa uzunluqları geniş sahədə dəyişən çoxlu sayda kanalın eyni zamanda gücləndirilməsi üçün hansı gücləndiricilər tətbiq olunur?|Yarımkeçirici lazer gücləndirici|Fabri-Pero gücləndirici|Güc gücləndiricisi|İlkin gücləndirici",
+"Elektron və deşiklərin ayrılması p-n istiqamətdə hansı sahəni yaradır?|Fotoelektron sahəsi|Maqnit sahəsi|Akustik sahə|Termik sahə",
+"Optik lifli gücləndiricinin ilk nümunəsi hansı ildə nümayiş etdirilmişdir?|1960|1987|1972|1950",
+"Dispersiya böyük olduqda nə baş verir?|İmpulslar genişlənir, siqnal təhrif olunur, buraxma qabiliyyəti azalır|İmpulslar daralır|Buraxma qabiliyyəti artır|Zəifləmə sıfıra enir",
+"Xətt gücləndiriciləri harada quraşdırılır və hansı məqsəd daşıyır?|Rabitə xəttinin arasında yaranan zəifləməni kompensasiya edir|Verilişin çıxış gücünü artırır|Qəbuledicinin həssaslığını artırır|Dispersiyanı tam aradan qaldırır",
+"Fotodiodun əsas struktur elementi kimi hansı sərhədlər təşkil edə bilər?|Metal-yarımkeçirici və ya p və n yarımkeçirici|Metal-metal|Dielektrik-metal|Yalnız p-p yarımkeçirici",
+"Qeyri-xətti optik gücləndiricilər qrupuna hansılar aid edilir?|Raman və Mandelştam-Brillouin mexanizmi üzərində qurulanlar|Erbium və neodim ionlarına əsaslananlar|Yalnız Fabri-Pero|Elektrooptik və akustooptik olanlar",
+"İlk optik gücləndirici nümunəsində neodimium (Nd) ilə örtülmüş şüşə lif hansı dalğa uzunluğunda işləyirdi?|1,06 mkm|0,85 mkm|1,31 mkm|1,55 mkm",
+"Optik daşıyıcının daxili modulyasiya metodunun çatışmazlıqlarından biri hansıdır?|Lazer dalğa uzunluğunun dəyişməsi (çirp) və spektrin genişlənməsi|Sxemin həddindən artıq mürəkkəbliyi|Yüksək güc tələbi|Yalnız analoq siqnalla işləməsi",
+"Optik və elektron gücləndiricilərin ortaq parametrləri hansılardır?|Gücləndirmə əmsalı, küy, amplituda-faza xarakteristikası|Doyma gücü və dispersiya|Dalğa uzunluğu və qalınlıq|Yalnız küy və doyma",
+"Magistral və şəhərdaxili rabitə xətlərində əsasən hansı optik lifdən istifadə olunur və işçi dalğa uzunluğu diapazonu nə qədərdir?|Birmodlu lif; 1550 nm və 1310 nm|Çoxmodlu lif; 850 nm və 1310 nm|Birmodlu lif; 650 nm və 850 nm|Çoxmodlu lif; 1550 nm və 1625 nm",
+"Fotodiodda yaranan diffuziya cərəyanı hansı xarakterlidir və işə necə təsir göstərir?|Yavaş (inert) xarakterlidir, fotodiodun sürətini azaldır|Sürətli xarakterlidir, sürəti artırır|Heç bir təsir göstərmir|Maqnit xarakterlidir, həssaslığı artırır",
+"Tətbiq oblastına görə yalnız bir kanalın gücləndirilməsi üçün nəzərdə tutulan optik gücləndiricilər hansılardır?|Fabri-Pero gücləndirici|Brillouin paylama gücləndiricisi|Güc gücləndiricisi|Raman gücləndirici",
+"Xromatik dispersiyanın dalğaötürücü dispersiyası hissəsi nə ilə yaranır?|Nüvə və örtük arasında işığın paylanmasının dalğa uzunluğundan asılılığı ilə|Materialın sındırma əmsalının dalğa uzunluğundan asılılığı ilə|Modlar arası gecikmə ilə|Polyarizasiya modaları fərqi ilə",
+"Gücləndiricilərə qoyulan tələblər sırasında hansı fikir YANLIŞ verilmişdir?|Gücləndirici güclü qeyri-xətti təhriflər yaratmalıdır|Küy səviyyəsi kiçik olmalıdır|Buraxma zolağı geniş olmalıdır|Gücləndirmə əmsalı yüksək olmalıdır",
+"EDFA optik gücləndiricisinin əsas xüsusiyyətləri hansı cavabda düzgün göstərilmişdir?|Polyarizasiyadan asılı olmaması, gücləndiricidə yaranan maneənin minimum olması|Yüksək küy, polyarizasiyadan güclü asılılıq|Yalnız 1310 nm-də işləmə, kiçik doyma gücü|Elektrik çevirmə tələbi, dar zolaq",
+"Hansı lifdə modlararası dispersiya ən böyükdür və buraxma qabiliyyəti ən kiçikdir?|Pilləli indeksli çoxmodlu lifdə|Dərəcəli indeksli çoxmodlu lifdə|Birmodlu lifdə|Dispersiyası sürüşdürülmüş lifdə",
+"Lifli gücləndiricilərin hazırlanmasında şüşə liflərə hansı nadir torpaq elementləri əlavə olunur?|Erbium, neodim və iterbium|Silisium və germanium|Qallium və arsen|Litium və kalsium",
+"Optik gücləndiricilərin 'parametrlər' siyahısına hansı aiddir?|Mühitdə gücləndirmə əmsalı, doyma gücü, amplituda, dalğa|Polyarizasiyadan asılılığın olmaması, minimum küy|Yüksək gücləndirmə, minimum həssaslıq|Zəifləmə, dispersiya, lifin uzunluğu",
+"Fotodiodlar hansı cihazlar tipinə aiddir?|Həssas yarımkeçirici cihazlar|Elektrovakuum cihazlar|Qaz boşalma cihazları|Maqnit cihazlar",
+"Go(ω) düsturundakı Pçx(ω) və Pgir(ω) nəyi bildirir?|Çıxış və giriş optik gücləri|Giriş və çıxış cərəyanları|Pump gücü və siqnal gücü|Küy gücü və siqnal gücü",
+"Xarici optik modulyator optik xətt traktında harada yerləşdirilir?|Lazer mənbəyi ilə lif arasında (lazerdən sonra)|Fotoqəbuledicinin girişində|Lazerin daxilində rezonatorda|Xəttin sonunda gücləndiricidən sonra",
+"Hansı gücləndirici növü eyni zamanda bir neçə kanalın gücləndirilməsi üçün istifadə olunur?|Hərəkətli dalğalı yarımkeçirici gücləndirici|Fabri-Pero gücləndirici|Güc gücləndiricisi|İlkin gücləndirici",
+"Optik sistemlərdə işığın gücləndirilməsi zamanı aktiv mühit rolunu nə oynayır?|İnduksiya olunmuş şüalanma ilə fotonları artıran gücləndirici mühit|Yalnız siqnalı udan passiv mühit|Dispersiyanı kompensasiya edən mühit|Siqnalı elektrikə çevirən mühit"];
+const NA=[1,4,10,11,14,19,24,27,29,30,32,33,36,37,38,39];
+const Q=D.map((s,i)=>{const p=s.split("|"),c=p[1],w=p.slice(2),k=i%4,o=w.slice();o.splice(k,0,c);return{q:p[0],o,a:k}});
+const A=Array(Q.length).fill(-1),H=Array(Q.length).fill(false);let cur=0,au;
+function snd(ok){try{au=au||new(window.AudioContext||window.webkitAudioContext)();const t=au.currentTime;(ok?[660,880]:[220,150]).forEach((f,i)=>{const o=au.createOscillator(),g=au.createGain();o.type=ok?"sine":"sawtooth";o.frequency.value=f;g.gain.setValueAtTime(.15,t+i*.15);g.gain.exponentialRampToValueAtTime(.001,t+i*.15+.25);o.connect(g);g.connect(au.destination);o.start(t+i*.15);o.stop(t+i*.15+.26)})}catch(e){}}
+const $=id=>document.getElementById(id);
+function pick(j){if(A[cur]>=0)return;A[cur]=j;snd(j==Q[cur].a);draw()}
+function go(n){cur=n;draw()}
+function draw(){const q=Q[cur],a=A[cur],done=A.filter(x=>x>=0).length;
+$("st").textContent=`Sual ${cur+1} / ${Q.length} · Cavablanıb: ${done}`;$("pb").style.width=done/Q.length*100+"%";
+$("g").innerHTML=Q.map((_,i)=>`<button class="${i==cur?'cur ':''}${A[i]<0?'':A[i]==Q[i].a?'ok':'no'}" onclick="go(${i})">${i+1}</button>`).join("");
+$("m").innerHTML=`<div class="card"><p class="q">${cur+1}. ${q.q}</p>`+q.o.map((t,j)=>`<button class="opt ${a>=0?(j==q.a?'ok':j==a?'no':''):''}" ${a>=0?'disabled':''} onclick="pick(${j})">${"ABCD"[j]}) ${t}</button>`).join("")+
+`<div class="hint ${H[cur]?'on':''}" onclick="H[cur]=true;draw()">${H[cur]?'💡 İpucu: düzgün cavab – '+"ABCD"[q.a]+') '+q.o[q.a]:'💡 İpucu üçün toxun'}</div>`+
+(NA.includes(cur+1)?`<div class="note">Bu sualın cavabı sənəddə yazılmamışdı, cavabı mən əlavə etdim – yoxlayın.</div>`:'')+
+`</div><div class="nav"><button class="btn g" ${cur?'':'disabled'} onclick="go(cur-1)">← Əvvəlki</button>${done==Q.length?'<button class="btn" onclick="res()">Nəticə</button>':'<button class="btn" onclick="go(cur<Q.length-1?cur+1:0)">Növbəti →</button>'}</div>`}
+function res(){const ok=Q.filter((q,i)=>A[i]==q.a).length,bad=Q.map((q,i)=>({q,i})).filter(x=>A[x.i]!=x.q.a);
+$("m").innerHTML=`<div class="card"><div class="score">${ok} / ${Q.length}</div><p>${bad.length?'Səhv etdiyin suallar:':'Əla! Heç bir səhv yoxdur 🎉'}</p>`+
+bad.map(x=>`<div class="er"><b>${x.i+1}. ${x.q.q}</b><span class="a">Sənin cavabın: ${A[x.i]<0?'—':x.q.o[A[x.i]]}</span><br><span class="c">Düzgün: ${x.q.o[x.q.a]}</span></div>`).join("")+
+`<div class="nav"><button class="btn g" onclick="go(0)">Suallara bax</button><button class="btn" onclick="A.fill(-1);H.fill(false);go(0)">Yenidən başla</button></div></div>`}
+draw();
+</script></body></html>
