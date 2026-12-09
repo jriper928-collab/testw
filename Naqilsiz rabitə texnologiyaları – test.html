@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Naqilsiz rabitə texnologiyaları – 3-cü kollekvium testi</title>
+<meta name="claude:search" content="Azərbaycan dilində 40 sualdan ibarət test tətbiqi: naqilsiz rabitə (GSM, DECT, CDMA, OFDMA) üzrə kollekvium hazırlığı. İpucu düyməsi, düz və səhv cavab səsləri, sual naviqasiyası və səhvlərin siyahısı ilə nəticə səhifəsi var. Açıq, ağ rəngli dizayn.">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#16202e;--mute:#5b6778;--line:#dfe5ee;--blue:#2563eb;--blue-s:#e8efff;--ok:#16a34a;--ok-s:#e6f6ec;--bad:#dc2626;--bad-s:#fdeaea;--hint:#fff6dc;--hint-l:#f0d98a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.2rem;margin:0 0 2px}
+.sub{color:var(--mute);font-size:.9rem;margin:0 0 16px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 12px}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .25s}
+.nav{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px}
+.nav button{width:34px;height:34px;border:1px solid var(--line);background:var(--card);border-radius:8px;font:inherit;font-size:.8rem;cursor:pointer;color:var(--ink)}
+.nav button.cur{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-s);font-weight:700}
+.nav button.ok{background:var(--ok-s);border-color:#9bd9b1}
+.nav button.bad{background:var(--bad-s);border-color:#f2a8a8}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.qn{color:var(--blue);font-weight:700;font-size:.9rem;margin-bottom:6px}
+.q{font-size:1.15rem;font-weight:650;margin:0 0 16px}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--blue);background:var(--blue-s)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--ok-s);border-color:var(--ok)}
+.opt.bad{background:var(--bad-s);border-color:var(--bad)}
+.opt b{display:inline-block;width:1.6em;color:var(--mute)}
+.hintbox{margin-top:6px;border:1.5px dashed var(--hint-l);background:var(--hint);border-radius:10px;padding:11px 14px;cursor:pointer;font-size:.95rem}
+.hintbox.open{border-style:solid;cursor:default}
+.row{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 18px;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.fin{background:var(--ok);border-color:var(--ok);color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.score{text-align:center;padding:10px 0 18px}
+.score .n{font-size:3rem;font-weight:800;color:var(--blue);line-height:1.1}
+.stats{display:flex;justify-content:center;gap:18px;color:var(--mute);margin-top:6px;flex-wrap:wrap}
+.mis{border:1px solid var(--line);border-left:5px solid var(--bad);border-radius:10px;background:var(--card);padding:12px 14px;margin-bottom:10px}
+.mis .t{font-weight:650;margin-bottom:6px}
+.mis .y{color:var(--bad)}.mis .d{color:var(--ok)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Naqilsiz rabitə texnologiyaları</h1>
+<p class="sub">3-cü kollekvium · test</p>
+<div id="quiz">
+ <div style="display:flex;justify-content:space-between;font-size:.9rem;color:var(--mute)"><span id="prog"></span><span id="sc"></span></div>
+ <div class="bar"><i id="barI"></i></div>
+ <div class="nav" id="nav"></div>
+ <div class="card" id="card"></div>
+</div>
+<div id="result" class="hide"></div>
+</div>
+<script>
+const Q=[
+["İlk mobil rabitə şəbəkəsi hansı ildə və harada yaradılıb?","1946-cı ildə, ABŞ-nin Sent-Luis şəhərində (Bell Labs, \"Mobile Telephone Service\").",["1957-ci ildə, SSRİ-nin Moskva şəhərində (Bell Labs, \"Mobile Telephone Service\").","1982-ci ildə, Fransanın Paris şəhərində (Groupe Spécial Mobile).","1993-cü ildə, ABŞ-nin San-Dieqo şəhərində (Qualcomm)."]],
+["İlk mobil rabitə sisteminin əsas çatışmazlığı nə idi?","Məhdud sayda kanal və ayrılan böyük kanal bloku idi, nəticədə az sayda istifadəçi eyni anda danışa bilirdi (tutum aşağı idi)."],
+["Şənvari konsepsiyanın mahiyyəti nədir?","Şəbəkənin hər elementinin (baza stansiyası, kommutasiya mərkəzi və s.) özünün dəyişdirilməsi və yenilənməsi imkanı — şəbəkənin hissə-hissə inkişaf etdirilməsi prinsipi."],
+["GSM kimi hansı nəsil sistemlərdə MS handover ölçmələrində iştirak edir?","2-ci nəsil (2G) sistemləri: NMT, D-AMPS (IS-54/136), GSM, PDC.",["1-ci nəsil (1G) sistemləri: NMT, AMPS, TACS, C-Netz.","3-cü nəsil (3G) sistemləri: UMTS, WCDMA, CDMA2000, TD-SCDMA.","4-cü nəsil (4G) sistemləri: LTE, WiMAX, LTE-Advanced."]],
+["Baza stansiyasının əsas vəzifəsi nədir?","Mobil istifadəçi ilə şəbəkə arasında rabitəni təmin etmək — siqnalların qəbulu, emalı və ötürülməsi."],
+["Baza stansiyasında bir neçə vericinin olması hansı imkanı yaradır?","Bir neçə kanalda eyni vaxtda işləmək (çoxkanallı rabitə) imkanı yaradır, yəni tutumu artırır."],
+["Baza stansiyasında analoq-rəqəm çeviricilərinə nə üçün ehtiyac qalmır?","Çünki BTS-də siqnallar rəqəmli formada işlənir və digər qurğulara rəqəmli interfeysla ötürülür."],
+["Baza stansiyasının əsas əlaqə vasitəsi hansıdır?","Verici və qəbul edici antenalar (antenna-fider sistemi)."],
+["Baza stansiyasının verici antenası hansı məqsədə xidmət edir?","Radio siqnalları abunəçinin mobil telefonuna ötürmək məqsədilə xidmət edir."],
+["Qəbul edici antenanın əsas funksiyası nədir?","Mobil telefondan gələn zəif radio siqnallarını qəbul etmək və gücləndirmək."],
+["Baza stansiyasının əsas iş prinsipi hansı variantda düzgün göstərilib?","Dupleks rabitə prinsipi (simultanı ötürmə və qəbul, məs. FDD/TDD)."],
+["Baza stansiyasında cəmləyicinin funksiyası nədir?","Bir neçə kanalın siqnallarını birləşdirib vahid antenaya vermək/antennadan ayırmaq (diplexer/filtre funksiyası)."],
+["Kommutasiya mərkəzinin əsas vəzifəsi nədir?","Zənglərin (çağırın) qurulması, açarı və idarəedici funksiyaların yerinə yetirilməsi."],
+["Kommutasiya mərkəzi hansı şəbəkələrlə əlaqə yaratmağa imkan verir?","Sabit telefon şəbəkəsi (PSTN), digər mobil şəbəkələr və ISDN ilə."],
+["Kommutasiya mərkəzinin bütün işini hansı qurğu idarə edir?","İdarəetmə kompüteri (mərkəzi prosesor / OMC sistemi)."],
+["Rabitə xətləri kommutasiya şəbəsinə hansı qurğular vasitəsilə qoşulur?","Xəttin son qovşaqları (line interface / SLIC modulları) vasitəsilə."],
+["Kommutasiya mərkəzində operatorlar hansı qurğular vasitəsilə sistemə qoşulurlar?","İdarəetmə konsolları (terminal və ya OMC iş stansiyaları) vasitəsilə."],
+["Kommutasiya mərkəzində registrlərin əsas funksiyası nədir?","İstifadəçi (abunəçi) məlumatlarının saxlanması və idarə edilməsidir."],
+["Yerli registrdə hansı məlumatlar saxlanılır?","Öz şəbəkəsinin abunəçilərinə aid məlumatlar (IMSI, xidmət növləri, cari yer məlumatı, açarlar və s.)."],
+["Qonaq registrinin əsas xüsusiyyəti nədir?","Öz şəbəkəsində olmayan (gəzməkdə olan) abunəçilərin məlumatlarının müvəqqəti saxlanmasıdır."],
+["Autentifikasiya (identifikasiya) mərkəzinin əsas funksiyası nədir?","Abunəçinin şəbəkəyə qoşulmasına icazə vermək üçün onun autentifikasiyası və şifrələmə açarlarının generasiyasıdır."],
+["Avadanlıq registrində hansı məlumatlar cəmləşdirilir?","Abunəçi mobil avadanlıqları (IMEI) haqqında məlumatlar — oğurlanmış və ya işləməsinə icazə verilməyən telefonların siyahıları."],
+["GSM işçi qrupu ilkin olaraq hansı ad altında yaradılmışdı?","\"Groupe Spécial Mobile\" adı ilə (sonralar \"Global System for Mobile communications\" kimi yenidən adlandırıldı).",["\"Global System for Mobile communications\" adı ilə (sonralar \"Groupe Spécial Mobile\" kimi yenidən adlandırıldı).","\"General Standard for Mobile\" adı ilə (sonralar \"Global System for Mobile communications\" kimi yenidən adlandırıldı).","\"Groupe Mobile Spécial\" adı ilə (sonralar \"Global Standard for Mobile\" kimi yenidən adlandırıldı)."]],
+["GSM standartının yaradılmasında neçə ölkədən mütəxəssislər iştirak edib?","13 ölkədən (1982-ci ildə).",["8 ölkədən (1978-ci ildə).","25 ölkədən (1990-cı ildə).","13 ölkədən (1992-ci ildə)."]],
+["GSM-ə qədər Avropada mövcud olan analoq sistemlərin əsas problemi nə idi?","Ölkələr arasında uyğunsuzluq (hər ölkədə müxtəlif standartlar — NMT, TACS, C-Netz, RTMS) və zəif şəbəkə imkanları idi.",["Rəqəmsal kodlaşdırmanın olmaması və yalnız bir ölkədə standartın tətbiq edilməsi.","Baza stansiyalarının sayının həddən artıq çox olması və yüksək enerji sərfiyyatı.","Eyni standartın bütün ölkələrdə olması, lakin tezlik zolağının çox geniş olması."]],
+["GSM-də istifadə olunan modulyasiya növü hansıdır?","GMSK (Gaussian Minimum Shift Keying).",["QAM (Quadrature Amplitude Modulation).","BPSK (Binary Phase Shift Keying).","OFDM (Orthogonal Frequency Division Multiplexing)."]],
+["DECT standartı hansı məsafə aralığında informasiyanın rəqəmli verilişi üçün nəzərdə tutulub?","Təqribən 50–300 m (sadə halda 50 m; ümumi olaraq 100–300 m aralığı).",["Təqribən 1–5 km (sadə halda 1 km).","Təqribən 5–10 m (sadə halda 5 m).","Təqribən 30–35 km (sadə halda 30 km)."]],
+["DECT texnologiyasının digər mobil rabitə texnologiyaları ilə müqayisədə əsas üstünlüyü nədir?","Yüksək səs keyfiyyəti, aşağı gecikmə və dalğa sahəsinə görə sabit sürət (kənar şəbəkəyə çıxmadan daxili kommunikasiya)."],
+["DECT standartının ilkin mərhələsində 1880–1900 MHz zolağında neçə daşıyıcı tezlik ayrılmışdı?","10 daşıyıcı tezlik (hər biri 1,728 MHz kanal).",["5 daşıyıcı tezlik (hər biri 3,5 MHz kanal).","10 daşıyıcı tezlik (hər biri 5 MHz kanal).","20 daşıyıcı tezlik (hər biri 1,728 MHz kanal)."]],
+["Avropa ölkələri üçün ayrılmış DECT tezlik diapazonu hansıdır?","1880–1900 MHz.",["1710–1785 MHz.","890–915 MHz.","2400–2483,5 MHz."]],
+["DECT sistemi neçə əsas hissədən ibarətdir?","2 əsas hissədən: DECT portativ hissəsi (mobil) və baza stansiyası (fixed part).",["3 əsas hissədən: portativ hissə, baza stansiyası və kommutasiya mərkəzi.","2 əsas hissədən: mobil stansiya (MS) və kommutasiya mərkəzi.","4 əsas hissədən: portativ hissə, baza stansiyası, registr və autentifikasiya mərkəzi."]],
+["CDMA sisteminin tətbiqində və avadanlığının işlənilməsində ən böyük xidməti hansı şirkət göstərmişdir?","Qualcomm şirkəti.",["Motorola şirkəti.","Nokia şirkəti.","Ericsson şirkəti."]],
+["Hansı ildə ilk dəfə CDMA sisteminin imkanları nümayiş etdirilmişdir?","1957-ci ildə (Leonid Kupriyanoviç Moskvada daşına bilən radioqəbuledicinin təcrübi modelini yaratdı).",["1946-cı ildə (Leonid Kupriyanoviç Moskvada ilk mobil radioqəbuledicini yaratdı).","1982-ci ildə (Qualcomm ilk CDMA modelini nümayiş etdirdi).","1993-cü ildə (Qualcomm CDMA şəbəkəsinin təcrübi modelini yaratdı)."]],
+["Beynəlxalq IS-95 standartına əsasən CDMA texnologiyasının real sürətdə həyata keçirilməsi nə vaxt və hansı şəhərdəki hadisə ilə bağlı başlanmışdır?","1993-cü ildə, ABŞ-nin San-Dieqo şəhərində (Qualcomm-un CDMA şəbəkəsinin işə salınması ilə).",["1982-ci ildə, Fransanın Paris şəhərində (GSM şəbəkəsinin işə salınması ilə).","1957-ci ildə, Moskva şəhərində (Kupriyanoviçin radioqəbuledicisinin işə salınması ilə).","2004-cü ildə, ABŞ-nin Nyu-York şəhərində (Qualcomm-un CDMA şəbəkəsinin işə salınması ilə)."]],
+["Azərbaycan Respublikasında ilk stasionar CDMA sistemi hansı ildə və harada qurulmuşdur?","2004-cü ildə, Bakı Telefon Qovşağının 38/39 saylı ATS-nin inzibati binasında.",["1993-cü ildə, Bakı Telefon Qovşağının 38/39 saylı ATS-nin inzibati binasında.","2004-cü ildə, Gəncə şəhərindəki mərkəzi ATS-nin binasında.","1998-ci ildə, Sumqayıt şəhərindəki 12 saylı ATS-nin binasında."]],
+["CDMA texnologiyasının əsasını nə təşkil edir?","Kod bölgüsü (Code Division Multiple Access) prinsipi — bir tezlik zolağında müxtəlif kod ardıcıllıqları ilə çoxsaylı istifadəçinin eyni anda işləməsi."],
+["OFDMA texnologiyasının əsas məqsədi nədir?","Spektrin səmərəli istifadəsi və çoxsaylı istifadəçiyə eyni vaxtda ötürməni təmin etmək (yüksək sürətli rəqəmsal verilişlər üçün)."],
+["OFDMA texnologiyasında ortoqonallıq prinsipi nəyi təmin edir?","Daşıyıcılar arasında qarşılıqlı müdaxilənin (intercarrier interference) olmamasını təmin edir."],
+["OFDMA sistemində baza stansiyasının əsas funksiyalarından biri hansıdır?","İstifadəçilərə resurs bloklarının (tezlik-vaxt paylaşları) paylanması və planlaşdırılması (scheduling)."],
+["OFDMA texnologiyasının üstünlüklərindən biri hansıdır?","Multipath sönmələrə qarşı yüksək davamlılıq və spektrin çevik idarə edilməsi imkanı."]
+];
+const grp=n=>n<=2?0:n<=11?1:n<=21?2:n<=25?3:n<=30?4:n<=34?5:6; // index-based groups (0-based)
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const free=Q.map((q,i)=>i).filter(i=>!Q[i][2]);
+function build(){
+ return Q.map((q,i)=>{
+  let d=q[2];
+  if(!d){
+   const same=free.filter(j=>j!==i&&grp(j)===grp(i));
+   const rest=free.filter(j=>j!==i&&grp(j)!==grp(i));
+   d=sh(same).concat(sh(rest)).slice(0,3).map(j=>Q[j][1]);
+  }
+  return{n:i,q:q[0],a:q[1],opts:sh([q[1]].concat(d)),pick:null,hint:false};
+ });
+}
+let S,cur;
+const $=id=>document.getElementById(id);
+let ac;
+function tone(seq,type){
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+ let t=ac.currentTime;
+ seq.forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02);t+=d*.9});}catch(e){}
+}
+const good=()=>tone([[660,.12],[880,.12],[1175,.22]],"sine");
+const bad=()=>tone([[220,.18],[160,.32]],"sawtooth");
+function start(){S=build();cur=0;$("quiz").classList.remove("hide");$("result").classList.add("hide");render()}
+function render(){
+ const s=S[cur];
+ const done=S.filter(x=>x.pick!==null).length;
+ const okc=S.filter(x=>x.pick!==null&&x.opts[x.pick]===x.a).length;
+ $("prog").textContent="Sual "+(cur+1)+" / "+S.length+" · cavablanıb: "+done;
+ $("sc").textContent="Düz: "+okc;
+ $("barI").style.width=(done/S.length*100)+"%";
+ $("nav").innerHTML=S.map((x,i)=>{let c=i===cur?"cur ":"";if(x.pick!==null)c+=x.opts[x.pick]===x.a?"ok":"bad";return'<button class="'+c+'" onclick="go('+i+')" aria-label="Sual '+(i+1)+'">'+(i+1)+'</button>'}).join("");
+ const L="ABCD";
+ let h='<div class="qn">Sual '+(cur+1)+'</div><p class="q">'+esc(s.q)+'</p>';
+ s.opts.forEach((o,i)=>{
+  let c="opt";if(s.pick!==null){if(o===s.a)c+=" ok";else if(i===s.pick)c+=" bad"}
+  h+='<button class="'+c+'" '+(s.pick!==null?"disabled":"")+' onclick="choose('+i+')"><b>'+L[i]+')</b>'+esc(o)+'</button>';
+ });
+ h+=s.hint?'<div class="hintbox open"><b>İpucu:</b> '+esc(s.a)+'</div>':'<div class="hintbox" tabindex="0" role="button" onclick="showHint()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showHint()}">💡 İpucu üçün toxunun</div>';
+ const last=cur===S.length-1;
+ h+='<div class="row"><button class="btn" onclick="go(cur-1)" '+(cur===0?"disabled":"")+'>← Əvvəlki</button>'+
+ (last?'<button class="btn fin" onclick="finish()">Nəticəni göstər</button>':'<button class="btn pri" onclick="go(cur+1)">Növbəti →</button>')+'</div>';
+ if(!last)h+='<div style="text-align:center;margin-top:14px"><button class="btn" onclick="finish()" style="font-size:.85rem;padding:6px 12px">Testi bitir</button></div>';
+ $("card").innerHTML=h;
+}
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function go(i){if(i<0||i>=S.length)return;cur=i;render();window.scrollTo({top:0})}
+function choose(i){const s=S[cur];if(s.pick!==null)return;s.pick=i;(s.opts[i]===s.a?good:bad)();render()}
+function showHint(){S[cur].hint=true;render()}
+function finish(){
+ const un=S.filter(x=>x.pick===null).length;
+ if(un&&!confirmedSkip){ if(!window._asked){window._asked=1;const b=document.querySelector(".row");}}
+ const wrong=S.filter(x=>x.pick===null||x.opts[x.pick]!==x.a);
+ const okc=S.length-wrong.length;
+ const pct=Math.round(okc/S.length*100);
+ let h='<div class="card"><div class="score"><div class="n">'+okc+' / '+S.length+'</div><div style="font-weight:650">'+pct+'% düzgün cavab</div><div class="stats"><span style="color:var(--ok)">Düz: '+okc+'</span><span style="color:var(--bad)">Səhv: '+S.filter(x=>x.pick!==null&&x.opts[x.pick]!==x.a).length+'</span><span>Cavabsız: '+un+'</span></div></div>';
+ h+=wrong.length?'<h2 style="font-size:1.05rem;margin:0 0 10px">Səhvlər (sual sırası ilə)</h2>':'<p style="text-align:center;font-weight:650;color:var(--ok)">Səhv yoxdur, əla nəticə!</p>';
+ wrong.forEach(x=>{h+='<div class="mis"><div class="t">'+(x.n+1)+'. '+esc(x.q)+'</div>'+(x.pick===null?'<div class="y">Sizin cavabınız: cavablanmayıb</div>':'<div class="y">Sizin cavabınız: '+esc(x.opts[x.pick])+'</div>')+'<div class="d">Düzgün cavab: '+esc(x.a)+'</div></div>'});
+ h+='<div class="row" style="justify-content:center"><button class="btn pri" onclick="start()">Testi yenidən başla</button></div></div>';
+ $("quiz").classList.add("hide");$("result").innerHTML=h;$("result").classList.remove("hide");window.scrollTo({top:0});
+ if(pct>=50)good();else bad();
+}
+var confirmedSkip=true;
+start();
+</script>
+</body>
+</html>
