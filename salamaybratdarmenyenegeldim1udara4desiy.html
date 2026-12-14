@@ -1,0 +1,428 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>İnformasiya mühafizəsi testi</title>
+<meta name="claude:search" content="Azərbaycan dilində variant seçmə testi: informasiya mühafizəsi, kriptoqrafiya, audit və protokollaşma üzrə 40 imtahan sualı. Hər sualda ipucu qutusu, əl ilə irəli-geri keçid, düzgün və səhv cavab səsləri və sonda səhvlərin siyahısı olan nəticə səhifəsi. Açıq rəngli quiz, imtahan hazırlığı.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: centered single column, sticky top bar, question card, number grid under it. Light, white-only theme. */
+:root{
+  --bg:#ffffff;
+  --surface:#f5f8fc;
+  --line:#dde5ef;
+  --ink:#14223a;
+  --muted:#5d6b82;
+  --accent:#1f5eff;
+  --accent-soft:#e8efff;
+  --ok:#12805c;
+  --ok-soft:#e3f6ee;
+  --bad:#c42b3a;
+  --bad-soft:#fdeaec;
+  --hint:#fff6dc;
+  --hint-line:#f0d98a;
+  --hint-ink:#6b4e00;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;
+  padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:760px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:700;font-size:1.05rem;letter-spacing:-.01em;min-width:0}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
+.tools{display:flex;gap:8px;flex-shrink:0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:.85rem;font-weight:600}
+.chip:hover{background:var(--surface)}
+.bar{height:6px;background:var(--surface);border-radius:3px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+
+main{padding-top:22px}
+.qmeta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.qtext{font-size:1.3rem;line-height:1.4;font-weight:700;letter-spacing:-.01em;margin:8px 0 18px;text-wrap:balance}
+
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:13px 14px;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:6px;background:var(--surface);display:grid;place-items:center;font-weight:700;font-size:.85rem;color:var(--muted)}
+.opt .t{min-width:0;overflow-wrap:anywhere}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.bad .k{background:var(--bad);color:#fff}
+.opt.dim{opacity:.6}
+.opt.hinted{border-color:var(--hint-line);background:var(--hint)}
+.opt.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+.verdict{margin-top:14px;padding:10px 14px;border-radius:8px;font-weight:600}
+.verdict.ok{background:var(--ok-soft);color:var(--ok)}
+.verdict.bad{background:var(--bad-soft);color:var(--bad)}
+
+.hintbox{margin-top:16px;border:1.5px dashed var(--hint-line);background:var(--hint);border-radius:10px}
+.hintbox > button{width:100%;text-align:left;background:none;border:0;padding:12px 14px;font-weight:600;color:var(--hint-ink);display:flex;justify-content:space-between;gap:12px}
+.hintbox .body{padding:0 14px 14px;color:var(--hint-ink);overflow-wrap:anywhere}
+.hintbox .body p{margin:0 0 8px}
+.hintbox .body p:last-child{margin:0}
+.hintbox .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.btn{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:11px 18px;font-weight:600}
+.btn:hover:not(:disabled){background:var(--surface)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover:not(:disabled){background:#1649cc}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:26px}
+.dot{height:38px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:.85rem;font-variant-numeric:tabular-nums}
+.dot:hover{background:var(--surface)}
+.dot.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.dot.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.dot.cur{box-shadow:0 0 0 3px var(--accent-soft);border-color:var(--accent)}
+.finish-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:.9rem}
+.confirm{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* results */
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:6px 0 20px}
+.ring{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring span{width:98px;height:98px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(120px,1fr));gap:10px;flex:1;min-width:240px}
+.stat{background:var(--surface);border-radius:10px;padding:10px 14px}
+.stat b{display:block;font-size:1.4rem;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.85rem}
+h1{font-size:1.5rem;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:1.1rem;margin:26px 0 12px}
+.miss{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.miss .n{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.miss .q{font-weight:600;margin:4px 0 10px}
+.ans{padding:9px 12px;border-radius:8px;margin-top:6px;font-size:.95rem;overflow-wrap:anywhere}
+.ans.bad{background:var(--bad-soft);color:var(--bad)}
+.ans.ok{background:var(--ok-soft);color:var(--ok)}
+.ans b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+.perfect{padding:16px;border-radius:10px;background:var(--ok-soft);color:var(--ok);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media (max-width:480px){.qtext{font-size:1.15rem}.brand small{display:none}}
+@media (prefers-reduced-motion:reduce){.opt.shake{animation:none}.bar i{transition:none}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+const DATA = [
+{q:"İnformasiya mühafizəsi metodları?",
+ a:"Fiziki, təşkilati (inzibati), texniki (proqram-aparat), kriptoqrafik və hüquqi metodlar.",
+ d:["Fiziki, təşkilati (inzibati), texniki (proqram-aparat) və iqtisadi metodlar.","Hüquqi, təşkilati, kriptoqrafik və statistik metodlar.","Fiziki, texniki (proqram-aparat), kriptoqrafik və marketinq metodları."]},
+{q:"İnformasiya təhlükəsizliyinin təmin edilməsi ücün istifadə olunan üsullar nece yerə bölünür?",
+ a:"Üç yerə bölünür: fiziki, təşkilati və texniki (proqram-aparat) üsullar.",
+ d:["İki yerə bölünür: fiziki və texniki (proqram-aparat) üsullar.","Dörd yerə bölünür: fiziki, təşkilati, texniki və kriptoqrafik üsullar.","Üç yerə bölünür: hüquqi, təşkilati və kriptoqrafik üsullar."]},
+{q:"İnformasiyanın qorunması ücün hansı tədbirlər həyata kecirilir?",
+ a:"Hüquqi, təşkilati, fiziki və texniki (proqram-aparat) tədbirlər kompleksi həyata keçirilir.",
+ d:["Yalnız texniki (proqram-aparat) və kriptoqrafik tədbirlər həyata keçirilir.","Hüquqi, iqtisadi, fiziki və marketinq tədbirləri kompleksi həyata keçirilir.","Təşkilati, fiziki və kriptoqrafik tədbirlər kompleksi, hüquqi tədbirlər istisna olmaqla, həyata keçirilir."]},
+{q:"Fiziki mühafizə metodlarının əsas məqsədi nədir?",
+ a:"İnformasiya daşıyıcılarına, texniki vasitələrə və obyektlərə icazəsiz fiziki girişin, oğurluğun və zədələnmənin qarşısını almaq.",
+ d:["İnformasiya sistemində istifadəçilərin səlahiyyətlərini normativ sənədlərlə müəyyən etmək.","Verilənləri şifrələmə alqoritmləri ilə məxfi saxlamaq və açarları idarə etmək.","Şəbəkə trafikini monitorinq edərək hücumları real vaxtda aşkar etmək və bloklamaq."]},
+{q:"Aşağıdakılardan hansı fiziki mühafizə tədbiridir?",
+ a:"Giriş-çıxışa nəzarət sistemi (kartla giriş, kilid, turniket), mühafizə, video müşahidə və siqnalizasiya.",
+ d:["Təhlükəsizlik siyasətinin hazırlanması, işçilərin təlimatlandırılması və səlahiyyətlərin müəyyən edilməsi.","Firewall, antivirus proqramı, məlumatların şifrələnməsi və istifadəçi autentifikasiyası.","İstifadəçi hərəkətlərinin jurnallaşdırılması, SİEM sistemi və hadisələrin korrelyasiyası."]},
+{q:"Təşkilati mühafizə metodunun əsas xüsusiyyəti nədir?",
+ a:"İnformasiya ilə işləmə qaydalarının, işçilərin səlahiyyət və məsuliyyətinin normativ sənədlərlə (siyasət, təlimat, qayda) müəyyən edilməsi və insan amilinin idarə olunması.",
+ d:["İnformasiya daşıyıcılarına və obyektlərə icazəsiz fiziki girişin qarşısını almaq üçün texniki vasitələrdən (kilid, siqnalizasiya) istifadə edilməsi.","Verilənlərin kriptoqrafik alqoritmlərlə çevrilməsi və açarların idarə olunması vasitəsilə məxfiliyin təmin edilməsi.","Proqram-aparat vasitələri ilə şəbəkə trafikinin süzülməsi və hücumların avtomatik bloklanması."]},
+{q:"Hansı təşkilati mühafizə tədbiridir?",
+ a:"Təhlükəsizlik siyasətinin və təlimatların hazırlanması, işçilərin səlahiyyət və məsuliyyətinin müəyyən edilməsi, işçilərin təlimatlandırılması.",
+ d:["Giriş-çıxışa nəzarət sisteminin, video müşahidənin və siqnalizasiyanın quraşdırılması.","Firewall qaydalarının konfiqurasiyası, antivirus proqramının və şifrələmə vasitələrinin tətbiqi.","Serverlərin xüsusi mühafizə olunan otaqda yerləşdirilməsi və otağın kilidlənməsi."]},
+{q:"Müəssisədə işcilərə xidməti sənədləri şəxsi elektron poct ünvanlarına göndərməyin qadağan edilməsi hansı mühafizə metoduna aiddir?",
+ a:"Təşkilati mühafizə metoduna.",
+ d:["Fiziki mühafizə metoduna.","Texniki (proqram-aparat) mühafizə metoduna.","Kriptoqrafik mühafizə metoduna."]},
+{q:"Vasitələrin təsnifatı zamanı əsas meyar nədir?",
+ a:"Mühafizə vasitələrinin təyinatı (yerinə yetirdiyi funksiya) və həyata keçirilmə xarakteri (fiziki, aparat, proqram, kriptoqrafik, təşkilati).",
+ d:["Mühafizə vasitələrinin qiyməti və istehsalçı şirkətin ölkəsi (yerli, xarici, hibrid).","Mühafizə olunan informasiyanın həcmi və saxlanma müddəti (qısamüddətli, uzunmüddətli, arxiv).","Mühafizə vasitələrinin yaşı və istifadə edildiyi təşkilatın ölçüsü (kiçik, orta, böyük)."]},
+{q:"Bell-LaPadula modelində “no read up” prinsipinin pozulması hansı təhlükəsizlik probleminə səbəb olar?",
+ a:"Məxfiliyin (konfidensiallığın) pozulmasına: aşağı səviyyəli subyekt yuxarı səviyyəli məxfi məlumatı oxuya bilər.",
+ d:["Bütövlüyün pozulmasına: yuxarı səviyyəli subyekt aşağı səviyyəli məlumatı dəyişdirə bilər.","Əlçatanlığın pozulmasına: sistem xidmətləri istifadəçilər üçün əlçatmaz olur.","İnkaredilməzliyin pozulmasına: subyekt etdiyi əməliyyatdan imtina edə bilər."]},
+{q:"Biba modelinin bell-LaPadula modelindən əsas fərqi nədi?",
+ a:"Bell-LaPadula modeli məlumatın məxfiliyini qoruyur (“no read up, no write down”), Biba modeli isə məlumatın bütövlüyünü qoruyur (“no read down, no write up”).",
+ d:["Bell-LaPadula modeli məlumatın bütövlüyünü qoruyur (“no read down, no write up”), Biba modeli isə məlumatın məxfiliyini qoruyur (“no read up, no write down”).","Hər iki model məxfiliyi qoruyur, fərq yalnız subyektlərin təhlükəsizlik səviyyələrinin sayındadır.","Bell-LaPadula giriş matrisinə, Biba isə vəzifələrin bölünməsinə əsaslanır; hər ikisi əlçatanlığı qoruyur."]},
+{q:"məlumatların ötürülməsi zamanı rabitə kanalına icazəsiz qoşulma və məlumatların dinlənməsi hansı sızma yoluna aiddir?",
+ a:"Texniki kanallar (rabitə kanalı) vasitəsilə sızma yoluna.",
+ d:["İnsan amili ilə bağlı sızma yoluna.","Fiziki daşıyıcıların oğurlanması ilə sızma yoluna.","Proqram təminatındakı zəifliklər vasitəsilə sızma yoluna."]},
+{q:"İşcinin məxvi məlumatı başqa elektron poct ünvanına göndərilməsi hansı sızmaya aiddir?",
+ a:"İnsan amili ilə bağlı sızma yoluna (daxili şəxs, insider tərəfindən qəsdən və ya diqqətsizliklə sızma).",
+ d:["Texniki kanallar (rabitə kanalı) vasitəsilə sızma yoluna (elektromaqnit şüalanmanın dinlənməsi).","Fiziki giriş nəzarətinin pozulması ilə bağlı sızma yoluna (icazəsiz şəxsin binaya daxil olması).","Zərərli proqram (troyan, casus proqram) vasitəsilə sızma yoluna (kənar təcavüzkar tərəfindən)."]},
+{q:"İnformasiya mühafizəsi modelinin qurulmasında təhlükələr və zəifliklər təhlil edildikdən sonra hansı mərhələ həyata keciril?",
+ a:"Risklərin qiymətləndirilməsi, ardınca mühafizə tədbirlərinin (mexanizmlərinin) seçilməsi və tətbiqi.",
+ d:["Mühafizə tədbirlərinin seçilməsi, ardınca risklərin qiymətləndirilməsi və təhdidlərin aşkar edilməsi.","Təhlükəsizlik auditinin keçirilməsi və nəticələrin hesabatda rəsmiləşdirilməsi.","Yalnız texniki vasitələrin alınması və quraşdırılması; risklərin qiymətləndirilməsi tələb olunmur."]},
+{q:"Aşağıdakı uyğunluqları hansı nəzəri modellərin əsas məqsədlərini düzgün ifadə edir?",
+ a:"Bell-LaPadula – məxfilik; Biba – bütövlük; Clark-Wilson – bütövlük (düzgün tranzaksiyalar və vəzifələrin bölünməsi); Brewer-Nash (Çin divarı) – maraqlar toqquşmasının qarşısını almaq; Take-Grant – giriş hüquqlarının ötürülməsinin təhlili; giriş matrisi (Harrison-Ruzzo-Ullman) – subyektlərin obyektlərə hüquqlarının modelləşdirilməsi.",
+ d:["Bell-LaPadula – məxfilik; Biba – bütövlük; Clark-Wilson – məxfilik (düzgün tranzaksiyalar və vəzifələrin bölünməsi); Brewer-Nash (Çin divarı) – giriş hüquqlarının ötürülməsinin təhlili; Take-Grant – maraqlar toqquşmasının qarşısını almaq; giriş matrisi (Harrison-Ruzzo-Ullman) – subyektlərin obyektlərə hüquqlarının modelləşdirilməsi.",
+    "Bell-LaPadula – bütövlük; Biba – məxfilik; Clark-Wilson – bütövlük (düzgün tranzaksiyalar və vəzifələrin bölünməsi); Brewer-Nash (Çin divarı) – maraqlar toqquşmasının qarşısını almaq; Take-Grant – giriş hüquqlarının ötürülməsinin təhlili; giriş matrisi (Harrison-Ruzzo-Ullman) – subyektlərin obyektlərə hüquqlarının modelləşdirilməsi.",
+    "Bell-LaPadula – məxfilik; Biba – bütövlük; Clark-Wilson – bütövlük (düzgün tranzaksiyalar və vəzifələrin bölünməsi); Brewer-Nash (Çin divarı) – giriş hüquqlarının ötürülməsinin təhlili; Take-Grant – subyektlərin obyektlərə hüquqlarının modelləşdirilməsi; giriş matrisi (Harrison-Ruzzo-Ullman) – maraqlar toqquşmasının qarşısını almaq."]},
+{q:"Sistem administratoru istifadəcinin fayla giriş cəhtini qeydə alır, lakin hadisənin təhlükəsizlik baxımından risk yaradıb-yaratmadığını qiymətləndirmir. Bu proses hansı anlayışa aiddir?",
+ a:"Loqlaşdırma (hadisələrin qeydə alınması) anlayışına; burada təhlil və risk qiymətləndirilməsi yoxdur.",
+ d:["Auditə (hadisələrin təhlili və risk qiymətləndirilməsi) anlayışına; burada jurnallar yoxlanılır.","Monitorinq (real vaxtda təhlükənin aşkarlanması və cavab verilməsi) anlayışına; burada hadisələr təhlil olunur.","İdentifikasiya anlayışına; istifadəçinin sistemə daxil olarkən özünü təqdim etməsi prosesi."]},
+{q:"Təşkilatda bütün sistem jurnalları bir mərkəzi serverdə toplanır. Bu tədbirin əsas üstünlüyü nədir?",
+ a:"Hadisələrin vahid mərkəzdən təhlili və korrelyasiyası asanlaşır. Müvafiq giriş nəzarəti və dəyişdirilməz saxlama mexanizmləri ilə jurnalların bütövlüyü də qoruna bilər.",
+ d:["Hər serverin jurnalları ayrıca təhlil olunur və istifadəçilərin sistemə girişi sürətlənir. Jurnalların bütövlüyü avtomatik təmin olunur.","Sistem saatlarının sinxronlaşdırılması lazımsız olur və vaxt fərqi avtomatik aradan qalxır. Jurnalların həcmi də azalır.","Jurnalların həcmi avtomatik azalır, çünki mərkəzi server təkrarlanan hadisələri silir. Korrelyasiya isə çətinləşir."]},
+{q:"İki serverdə eyni hadisə qeydə alınıb, sistem saatları arasında 12 dəqiqə fərq var. Bu, audit zamanı hansı problemi yarada bilər?",
+ a:"Hadisələrin xronoloji ardıcıllığı pozulur, hadisələrin korrelyasiyası çətinləşir və sübutların etibarlılığı azalır (həlli: NTP ilə vaxt sinxronizasiyası).",
+ d:["Disk yaddaşı dolur və serverlərin performansı sürətlə azalır (həlli: köhnə jurnalların silinməsi).","Hadisələr jurnalda itir, lakin xronoloji ardıcıllıq və korrelyasiya pozulmur (həlli: SİEM-in yenilənməsi).","İstifadəçi parolları açılır və hesablara icazəsiz giriş mümkün olur (həlli: parolların dəyişdirilməsi)."]},
+{q:"SİEM sistemi eyni hesaba müxtəlif İP ünvanlarından coxsaylı uğursuz giriş cəhdləri aşkar edir. Bu hadisə hansı təhlükəni göstərə bilər?",
+ a:"Paylanmış brute-force hücumu və ya hesabın ələ keçirilməsinə cəhd. Credential stuffing də mümkün ola bilər. Password spraying isə adətən eyni parolun çoxsaylı hesablarda yoxlanılmasıdır.",
+ d:["Password spraying hücumu: eyni parol çoxsaylı hesablarda yoxlanılır. Brute-force isə yalnız tək İP ünvanından mümkündür.","Passiv dinləmə hücumu: təcavüzkar yalnız trafiki izləyir. Credential stuffing isə yalnız fiziki giriş zamanı mümkündür.","DNS spoofing hücumu və ya istifadəçinin saxta sayta yönləndirilməsi. Brute-force isə adətən tək hesaba aid deyil."]},
+{q:"SİEM sistemlərinin əsas funksiyası hansıdır?",
+ a:"Təhlükəsizlik hadisələrinin müxtəlif mənbələrdən toplanması, korrelyasiyası, təhlili və real vaxtda xəbərdarlıq (alert) verilməsi.",
+ d:["Məlumatların şifrələnməsi, açarların paylanması və rəqəmsal imzaların yaradılması.","Şəbəkə trafikinin süzülməsi və icazəsiz paketlərin yalnız qadağan siyahısı ilə bloklanması.","İşçilərin təlimatlandırılması, təhlükəsizlik siyasətinin hazırlanması və səlahiyyətlərin müəyyən edilməsi."]},
+{q:"Pratakollaşdırmanın funksional təsnifatında 3-cü səviyyədə nə həyata kecirilir?",
+ a:"Toplanmış qeydlərin təhlili və qiymətləndirilməsi, təhlükəsizlik hadisələrinin aşkar edilməsi.",
+ d:["Təhlükəsizlik hadisələrinin ilkin qeydə alınması və jurnallara yazılması.","Jurnalların arxivləşdirilməsi və uzunmüddətli saxlanılması.","Aşkar olunmuş hadisələrə cavab tədbirlərinin görülməsi və insidentlərin aradan qaldırılması."]},
+{q:"Həddindən artıq qeydiyyatın nəticəsi nədir?",
+ a:"Disk və yaddaş resurslarının dolması, sistemin performansının düşməsi, vacib hadisələrin lazımsız qeydlər arasında itməsi və təhlilin çətinləşməsi.",
+ d:["Aşkarlama dəqiqliyinin artması, resurslara əlavə yükün düşməməsi və təhlilin sürətlənməsi.","Jurnalların bütövlüyünün avtomatik təmin olunması və audit müddətinin qısalması.","Şəbəkənin buraxma qabiliyyətinin artması, lakin jurnalların saxlanma müddətinin azalması."]},
+{q:"Təhlükəsizlik jurnallarının idarə olunması üzrə təlimat hansı sənəddir?",
+ a:"Jurnal idarəetmə (loqlaşdırma) siyasəti / prosedurudur, yəni təşkilati-normativ sənəd.",
+ d:["Təhlükəsizlik auditinin hesabatıdır, yəni yoxlama nəticələrini əks etdirən sənəd.","Risklərin qiymətləndirilməsi planıdır, yəni təhdidlərin ehtimalını əks etdirən texniki sənəd.","SİEM sisteminin istifadəçi təlimatıdır, yəni proqram təminatının istehsalçı sənədi."]},
+{q:"Auditin mərhələləri ardıcıllığında “sübutların toplanması” məhhələsindən sonra hansı mərhələ həyata kecir?",
+ a:"Sübutların təhlili və qiymətləndirilməsi (ardınca nəticələrin hesabatda rəsmiləşdirilməsi).",
+ d:["Auditin planlaşdırılması (ardınca sübutların yenidən toplanması).","Nəticələrin hesabatda rəsmiləşdirilməsi (sübutların təhlili isə sonradan aparılır).","Çatışmazlıqların aradan qaldırılması və tədbirlərin tətbiqi (ardınca sübutların təhlili)."]},
+{q:"xarici auditin daxili auditdən əsas üstünlüyü nədir?",
+ a:"Müstəqillik və obyektivlik: nəticələr təşkilatdan asılı olmayan tərəfdən verilir, etibarlılığı daha yüksəkdir.",
+ d:["Daxili proseslərin daha yaxşı bilinməsi: auditor təşkilatın əməkdaşıdır, nəticələr daha sürətli əldə edilir.","Aşağı qiymət və tez-tez keçirilmə imkanı: xarici audit hər ay təşkilatın öz əməkdaşları tərəfindən aparılır.","Sənədlərə məhdudiyyətsiz çıxış: auditor təşkilatın daxili sənədlərini də dəyişə bilər, etibarlılığı daha yüksəkdir."]},
+{q:"Hər bir əməliyyatın konkret subyektə birmənalı şəkildə aid edilməsi xassəsi necə adlanır?",
+ a:"Hesabatlılıq (accountability).",
+ d:["Autentifikasiya (authentication).","İnkaredilməzlik (non-repudiation).","İdentifikasiya (identification)."]},
+{q:"audit nədir?",
+ a:"İnformasiya sisteminin təhlükəsizliyinin müəyyən meyarlara uyğunluğunun müstəqil, sistemli və sənədləşdirilmiş şəkildə yoxlanılması və qiymətləndirilməsi prosesi.",
+ d:["İnformasiya sistemində baş verən hadisələrin qeydə alınması və jurnallarda toplanması prosesi.","İnformasiya sisteminin təhlükəsizlik tədbirlərinin təşkilatın daxili əməkdaşları tərəfindən qeyri-rəsmi və sənədləşdirilmədən yoxlanılması.","Təhlükəsizlik hadisələrinin real vaxtda aşkar edilməsi və avtomatik cavab verilməsi prosesi."]},
+{q:"Pratakollaşma nədir?",
+ a:"Sistemdə baş verən hadisələrin (istifadəçi və proseslərin fəaliyyətinin) qeydə alınması və jurnallarda toplanması prosesi.",
+ d:["İnformasiya sisteminin təhlükəsizliyinin müəyyən meyarlara uyğunluğunun müstəqil və sistemli yoxlanılması prosesi.","Mühafizə siyasətinin və təlimatların hazırlanıb işçilərə çatdırılması prosesi.","Qeydə alınmış hadisələrin təhlili nəticəsində təhlükənin avtomatik bloklanması prosesi."]},
+{q:"Passiv dinləmə hücumu man-in-the-middle hücumundan fərqləndirən əsas xüsusiyyət hansıdır?",
+ a:"Passiv dinləmə yalnız trafiki izləyir, onu dəyişdirmir və aşkarlanması çətindir; man-in-the-middle isə aktivdir: tərəflər arasına girir, məlumatı dəyişdirə və ya saxtalaşdıra bilər.",
+ d:["Passiv dinləmə məlumatı dəyişdirir və asan aşkarlanır; man-in-the-middle isə yalnız trafiki izləyir, tərəflər arasına girmir.","Passiv dinləmə tərəflər arasına girir və məlumatı saxtalaşdırır; man-in-the-middle isə yalnız trafiki izləyir, onu dəyişdirmir.","Hər ikisi aktivdir; fərq yalnız ondadır ki, passiv dinləmə yalnız simsiz şəbəkələrdə mümkündür."]},
+{q:"Kvant acar paylanması sistemində kanala kənar müdaxilə cəhdi hansı mexanizmlə aşkar edilir?",
+ a:"Müdaxilə kvant vəziyyətini dəyişdirə bilər. Nəticədə QBER (Quantum Bit Error Rate) artır və dinləmə cəhdi aşkarlana bilər.",
+ d:["Müdaxilə kvant vəziyyətinə təsir etmir. Nəticədə QBER azalır və dinləmə cəhdi hash yoxlaması ilə aşkarlana bilər.","Müdaxilə kvant vəziyyətini dəyişdirə bilər. Nəticədə açarın uzunluğu artır və dinləmə cəhdi sertifikat yoxlaması ilə aşkarlana bilər.","Müdaxilə siqnalın gecikməsini artırır. Nəticədə ping vaxtı dəyişir və dinləmə cəhdi gecikmənin ölçülməsi ilə aşkarlana bilər."]},
+{q:"Simmetrik kriptoqrafiyada əsas təhlükəsizlik problemi hansı mərhələdə meydana cıxır?",
+ a:"Açarın paylanması (açarların təhlükəsiz mübadiləsi və ötürülməsi) mərhələsində.",
+ d:["Məlumatın şifrələnməsi mərhələsində, çünki simmetrik alqoritmlər çox yavaşdır.","Heş dəyərinin hesablanması mərhələsində, çünki heş geri qaytarıla bilir.","Rəqəmsal imzanın yoxlanılması mərhələsində, çünki açıq açar gizli saxlanılır."]},
+{q:"Şifrələnmiş mətn nədir?",
+ a:"Açıq mətnin şifrələmə alqoritmi və açar vasitəsilə çevrilmiş, açarsız oxunmayan formasıdır.",
+ d:["Şifrələmə alqoritminin işini idarə edən gizli parametr (bit ardıcıllığı).","Açıq mətndən heş funksiyası ilə alınmış, geri qaytarıla bilməyən sabit uzunluqlu dəyərdir.","Açıq mətnin kodlaşdırma (məs., Base64) ilə çevrilmiş, açar tələb etmədən oxuna bilən formasıdır."]},
+{q:"Acar nədir?",
+ a:"Şifrələmə və deşifrələmə alqoritminin işini idarə edən gizli parametr (bit ardıcıllığı).",
+ d:["Açıq mətnin şifrələmə alqoritmi ilə çevrilmiş, açarsız oxunmayan formasıdır.","Şifrələmə alqoritminin özü, yəni mətnin çevrilməsi üçün istifadə olunan riyazi funksiya.","İstifadəçinin sistemə daxil olmaq üçün istifadə etdiyi və açıq saxlanılan identifikator."]},
+{q:"Aşağıdakılardan hansı simmetrik şifrələmənin catışmazlığıdır?",
+ a:"Açarın paylanması və idarə edilməsi problemi (tərəflər eyni gizli açarı bilməlidir); çox istifadəçi olduqda açarların sayı çox artır.",
+ d:["Şifrələmənin sürətinin aşağı olması və böyük həcmli məlumatların emalına yararsız olması.","Açıq açarın hamıya məlum olması (hər kəs məlumatı deşifrə edə bilər) və imza yarada bilməməsi.","Alqoritmin yalnız mətn faylları üçün işləməsi və şəkil, video üçün tətbiq oluna bilməməsi."]},
+{q:"Hansı simmetrik şifrələmə alqoritmidir?",
+ a:"AES (həmçinin DES, 3DES, Blowfish); RSA isə asimmetrikdir.",
+ d:["RSA (həmçinin ECC, Diffie-Hellman); AES isə asimmetrikdir.","SHA-256 (həmçinin MD5, SHA-1); bunlar simmetrik şifrələmə alqoritmləridir.","RSA (həmçinin AES, DES); Blowfish isə asimmetrikdir."]},
+{q:"Asimmetrik şifrələmə məlumatı necə şifrələyir?",
+ a:"Açıq açarla şifrələyir, yalnız ona uyğun məxfi (şəxsi) açarla deşifrə olunur.",
+ d:["Məxfi (şəxsi) açarla şifrələyir, yalnız ona uyğun açıq açarla deşifrə olunur.","Eyni gizli açarla şifrələyir və eyni açarla deşifrə edir; açar tərəflər arasında paylaşılır.","Açıq açarla şifrələyir, həmin açıq açarla da deşifrə olunur; məxfi açar yalnız imza üçün istifadə olunur."]},
+{q:"Simmetrik və asimmetrik üsullar birlikdə necə tətbiq olunur?",
+ a:"Hibrid üsulda asimmetrik kriptoqrafiya və ya açar razılaşdırma mexanizmi (məs., Diffie-Hellman) vasitəsilə sessiya açarı təhlükəsiz əldə edilir, məlumat isə simmetrik alqoritmlə şifrələnir. TLS buna nümunədir.",
+ extra:"Simmetrik sessiya açarı asimmetrik şifrələmə ilə (məs., RSA, qəbul edənin açıq açarı ilə) təhlükəsiz ötürülür, məlumatın özü isə sürətli simmetrik alqoritmlə (məs., AES) şifrələnir.",
+ d:["Hibrid üsulda məlumat asimmetrik alqoritmlə (məs., RSA) şifrələnir, sessiya açarı isə simmetrik alqoritmlə təhlükəsiz ötürülür. TLS buna nümunədir.","Hibrid üsulda yalnız simmetrik alqoritm istifadə olunur; asimmetrik kriptoqrafiya yalnız heş hesablamaq üçün tətbiq edilir. SSH buna nümunədir.","İki üsul eyni anda tətbiq oluna bilməz: simmetrik üsul yalnız yerli fayllar, asimmetrik üsul isə yalnız şəbəkə üçün istifadə olunur."]},
+{q:"Heşləmə (hash) haqqinda hansı fikir düzgundur?",
+ a:"Heşləmə birtərəfli funksiyadır: istənilən ölçülü məlumatdan sabit uzunluqlu heş verir, geri qaytarıla bilməz, girişdəki kiçik dəyişiklik heşi kəskin dəyişir və bütövlüyü yoxlamaq üçün istifadə olunur.",
+ d:["Heşləmə ikitərəfli funksiyadır: sabit uzunluqlu heşdən açarla orijinal məlumat bərpa edilə bilər və məxfilik təmin edilir.","Heşləmə istənilən ölçülü məlumatdan dəyişkən uzunluqlu heş verir və girişdəki kiçik dəyişiklik heşi demək olar ki, dəyişmir.","Heşləmə şifrələmə növüdür: heş açarla deşifrə oluna bilər və məlumatın məxfiliyini qoruyur."]},
+{q:"Rəqəmsal imza yaradılarkən heş dəyəri hansı acarla imzalanır və imza hansı acarla yoxlanılır?",
+ a:"Heş göndərənin məxfi (şəxsi) açarı ilə imzalanır, imza göndərənin açıq açarı ilə yoxlanılır.",
+ d:["Heş göndərənin açıq açarı ilə imzalanır, imza göndərənin məxfi (şəxsi) açarı ilə yoxlanılır.","Heş qəbul edənin açıq açarı ilə imzalanır, imza qəbul edənin məxfi (şəxsi) açarı ilə yoxlanılır.","Heş simmetrik sessiya açarı ilə imzalanır, imza eyni sessiya açarı ilə yoxlanılır."]},
+{q:"Sezar şifrələməsi nədir?",
+ a:"Qədim əvəzetmə (yerdəyişmə) şifridir: açıq mətndəki hər hərf əlifbada sabit sayda mövqe (məs., 3) sürüşdürülərək dəyişdirilir.",
+ d:["Müasir asimmetrik şifrdir: hər hərf açıq açarla riyazi funksiya əsasında dəyişdirilir.","Qədim yerdəyişmə şifridir: hərflərin yeri açar sözünə əsasən qarışdırılır, hərflərin özü dəyişdirilmir.","Qədim əvəzetmə şifridir: hər hərf əlifbada dəyişkən sayda mövqe (açar sözünə görə) sürüşdürülərək dəyişdirilir."]}
+];
+
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const LET = ['A','B','C','D'];
+let S = null; // session
+let muted = false;
+
+/* ---------- sound (Web Audio, started from clicks) ---------- */
+let ctx = null;
+function audio(){
+  try{ if(!ctx){ ctx = new (window.AudioContext||window.webkitAudioContext)(); } if(ctx.state==='suspended') ctx.resume(); }catch(e){ ctx=null; }
+  return ctx;
+}
+function tone(freq, t0, dur, type, vol, slideTo){
+  const c = ctx; if(!c) return;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, c.currentTime+t0);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, c.currentTime+t0+dur);
+  g.gain.setValueAtTime(0.0001, c.currentTime+t0);
+  g.gain.exponentialRampToValueAtTime(vol, c.currentTime+t0+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime+t0+dur);
+  o.connect(g); g.connect(c.destination); o.start(c.currentTime+t0); o.stop(c.currentTime+t0+dur+0.05);
+}
+function playOk(){ if(muted||!audio()) return; tone(659,0,.14,'sine',.28); tone(880,.12,.14,'sine',.28); tone(1175,.24,.26,'sine',.26); }
+function playBad(){ if(muted||!audio()) return; tone(220,0,.22,'sawtooth',.18,110); tone(165,.2,.3,'sawtooth',.18,80); }
+
+/* ---------- session ---------- */
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function start(indices){
+  const ids = indices || DATA.map((_,i)=>i);
+  S = {
+    ids,
+    opts: ids.map(i => shuffle([{t:DATA[i].a, ok:true}, ...DATA[i].d.map(t=>({t, ok:false}))])),
+    pick: ids.map(()=>null),
+    hint: ids.map(()=>false),
+    cur: 0, view:'quiz', confirm:false
+  };
+  render();
+}
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function render(){ S.view==='quiz' ? renderQuiz() : renderResult(); window.scrollTo(0,0); }
+
+function renderQuiz(){
+  const n = S.ids.length, i = S.cur, d = DATA[S.ids[i]];
+  const answered = S.pick.filter(p=>p!==null).length;
+  const picked = S.pick[i];
+  const opts = S.opts[i];
+  let h = `
+  <div class="top">
+    <div class="top-row">
+      <div class="brand">İnformasiya mühafizəsi testi<small>${n} sual · cavab seçildikdən sonra dəyişmir</small></div>
+      <div class="tools"><button class="chip" id="mute" aria-pressed="${muted}">${muted?'Səs: bağlı':'Səs: açıq'}</button></div>
+    </div>
+    <div class="bar"><i style="width:${answered/n*100}%"></i></div>
+  </div>
+  <main>
+    <div class="qmeta"><span>Sual ${i+1} / ${n}</span><span>Cavablanan: ${answered}</span></div>
+    <h1 class="qtext">${esc(d.q)}</h1>
+    <ul class="opts">`;
+  opts.forEach((o,k)=>{
+    let cls='opt';
+    if(picked!==null){
+      if(o.ok) cls+=' ok'; else if(k===picked) cls+=' bad'; else cls+=' dim';
+    } else if(S.hint[i] && o.ok){ cls+=' hinted'; }
+    h += `<li><button class="${cls}" data-k="${k}" ${picked!==null?'disabled':''}><span class="k">${LET[k]}</span><span class="t">${esc(o.t)}</span></button></li>`;
+  });
+  h += `</ul>`;
+  if(picked!==null){
+    h += opts[picked].ok ? `<div class="verdict ok">Düzgündür.</div>` : `<div class="verdict bad">Səhvdir. Düzgün cavab yaşıl rənglə göstərilib.</div>`;
+  }
+  h += `
+    <div class="hintbox">
+      <button id="hintBtn" aria-expanded="${S.hint[i]}"><span>İpucu${S.hint[i]?'':': cavabı sənəddən göstər'}</span><span>${S.hint[i]?'Gizlət':'Aç'}</span></button>
+      ${S.hint[i] ? `<div class="body"><p class="lbl">Sənəddəki cavab</p><p>${esc(d.a)}</p>${d.extra?`<p class="lbl">Sənəddəki ikinci cavab</p><p>${esc(d.extra)}</p>`:''}</div>`:''}
+    </div>
+    <div class="nav">
+      <button class="btn" id="prev" ${i===0?'disabled':''}>← Əvvəlki</button>
+      ${i===n-1 ? `<button class="btn primary" id="finish">Nəticəni göstər</button>` : `<button class="btn primary" id="next">Növbəti →</button>`}
+    </div>
+    <div class="grid" aria-label="Suallar">`;
+  for(let k=0;k<n;k++){
+    let c='dot';
+    if(S.pick[k]!==null) c += S.opts[k][S.pick[k]].ok ? ' ok':' bad';
+    if(k===i) c+=' cur';
+    h += `<button class="${c}" data-go="${k}" aria-label="Sual ${k+1}" ${k===i?'aria-current="true"':''}>${k+1}</button>`;
+  }
+  h += `</div>
+    <div class="finish-row"><span>Hər hansı sualı nömrəsinə basıb aça bilərsən.</span><button class="btn" id="finish2">Testi bitir</button></div>`;
+  if(S.confirm){
+    const left = n-answered;
+    h += `<div class="confirm"><span>${left>0?`${left} sual cavabsız qalıb. Yenə də bitirək?`:'Bütün suallar cavablanıb. Bitirək?'}</span><button class="btn primary" id="yes">Bəli, nəticəni göstər</button><button class="btn" id="no">Davam et</button></div>`;
+  }
+  h += `</main>`;
+  app.innerHTML = h;
+
+  $('#mute').onclick = ()=>{ muted=!muted; if(!muted) audio(); render2(); };
+  app.querySelectorAll('.opt').forEach(b=> b.onclick = ()=> choose(+b.dataset.k, b));
+  $('#hintBtn').onclick = ()=>{ S.hint[i] = !S.hint[i]; renderKeep(); };
+  const p=$('#prev'); if(p) p.onclick=()=>go(i-1);
+  const nx=$('#next'); if(nx) nx.onclick=()=>go(i+1);
+  const f=$('#finish'); if(f) f.onclick=()=>finish(false);
+  $('#finish2').onclick=()=>{ S.confirm=true; renderKeep(); };
+  app.querySelectorAll('[data-go]').forEach(b=> b.onclick=()=>go(+b.dataset.go));
+  const y=$('#yes'); if(y) y.onclick=()=>finish(true);
+  const no=$('#no'); if(no) no.onclick=()=>{ S.confirm=false; renderKeep(); };
+}
+/* re-render without jumping to top */
+function renderKeep(){ const y=window.scrollY; renderQuiz(); window.scrollTo(0,y); }
+function render2(){ renderKeep(); }
+
+function go(k){ if(k<0||k>=S.ids.length) return; S.cur=k; S.confirm=false; render(); }
+
+function choose(k, btn){
+  const i=S.cur; if(S.pick[i]!==null) return;
+  S.pick[i]=k;
+  const ok = S.opts[i][k].ok;
+  ok ? playOk() : playBad();
+  renderKeep();
+  if(!ok){ const el = app.querySelector('.opt.bad'); if(el && !matchMedia('(prefers-reduced-motion:reduce)').matches) el.classList.add('shake'); }
+}
+
+function finish(){ S.view='result'; render(); }
+
+function renderResult(){
+  const n=S.ids.length;
+  let right=0, wrong=0, none=0; const misses=[];
+  S.ids.forEach((id,i)=>{
+    const p=S.pick[i];
+    if(p===null){ none++; misses.push(i); }
+    else if(S.opts[i][p].ok) right++;
+    else { wrong++; misses.push(i); }
+  });
+  const hints = S.hint.filter(Boolean).length;
+  const pct = Math.round(right/n*100);
+  const col = pct>=75 ? 'var(--ok)' : pct>=50 ? 'var(--accent)' : 'var(--bad)';
+  let h = `
+  <div class="top"><div class="top-row"><div class="brand">Nəticə<small>İnformasiya mühafizəsi testi</small></div>
+  <div class="tools"><button class="chip" id="mute">${muted?'Səs: bağlı':'Səs: açıq'}</button></div></div></div>
+  <main>
+    <div class="score">
+      <div class="ring" style="background:conic-gradient(${col} ${pct*3.6}deg, var(--surface) 0)"><span>${pct}%</span></div>
+      <div style="flex:1;min-width:240px">
+        <h1>${right} / ${n} düzgün cavab</h1>
+        <div class="stats" style="margin-top:12px">
+          <div class="stat"><b style="color:var(--ok)">${right}</b><span>Düzgün</span></div>
+          <div class="stat"><b style="color:var(--bad)">${wrong}</b><span>Səhv</span></div>
+          <div class="stat"><b>${none}</b><span>Cavabsız</span></div>
+          <div class="stat"><b>${hints}</b><span>İpucu açılıb</span></div>
+        </div>
+      </div>
+    </div>`;
+  if(misses.length===0){
+    h += `<div class="perfect">Səhvin yoxdur. Bütün suallara düzgün cavab verdin.</div>`;
+  } else {
+    h += `<h2>Səhvlər (${misses.length}), sual ardıcıllığı ilə</h2>`;
+    misses.forEach(i=>{
+      const d=DATA[S.ids[i]], p=S.pick[i];
+      h += `<div class="miss"><div class="n">Sual ${i+1}</div><div class="q">${esc(d.q)}</div>
+        <div class="ans bad"><b>${p===null?'Cavabın':'Sənin cavabın'}</b>${p===null?'Cavab seçilməyib':esc(S.opts[i][p].t)}</div>
+        <div class="ans ok"><b>Düzgün cavab</b>${esc(d.a)}${d.extra?`<br><br>${esc(d.extra)}`:''}</div></div>`;
+    });
+  }
+  h += `<div class="row">
+    <button class="btn primary" id="again">Testi yenidən başla</button>
+    ${misses.length?`<button class="btn" id="retry">Yalnız səhvləri təkrarla</button>`:''}
+    <button class="btn" id="back">Suallara qayıt</button>
+  </div></main>`;
+  app.innerHTML=h;
+  $('#mute').onclick=()=>{ muted=!muted; if(!muted) audio(); renderResultKeep(); };
+  $('#again').onclick=()=>start();
+  const r=$('#retry'); if(r) r.onclick=()=>start(misses.map(i=>S.ids[i]));
+  $('#back').onclick=()=>{ S.view='quiz'; S.confirm=false; render(); };
+}
+function renderResultKeep(){ const y=window.scrollY; renderResult(); window.scrollTo(0,y); }
+
+document.addEventListener('keydown', e=>{
+  if(!S || S.view!=='quiz') return;
+  if(e.key==='ArrowRight') go(S.cur+1);
+  else if(e.key==='ArrowLeft') go(S.cur-1);
+  else if(/^[1-4]$/.test(e.key) && S.pick[S.cur]===null) choose(+e.key-1);
+});
+
+start();
+</script>
+
+</body></html>
