@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8"><title>EQQ 3-cü kollokvium testi</title>
+<meta name="claude:search" content="Elektrik qida qurğuları fənni üzrə 3-cü kollokvium üçün 40 suallıq variantlı test. Üçfazalı düzləndiricilər, hamarlayıcı süzgəclər və birfazalı sxemlər. Ağ rəngli, ipucu qutusu, səsli cavab və nəticə səhifəsi var.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--bg2:#f4f6fb;--tx:#1b2333;--mu:#667085;--bd:#dde3ee;--ac:#2f6fed;--ok:#16a34a;--okb:#e8f7ee;--no:#dc2626;--nob:#fdecec;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg2);color:var(--tx);font:16px/1.5 system-ui,Arial,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:16px}
+.card{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:20px;box-shadow:0 2px 8px #1b23330d}
+h1{font-size:18px;margin:0 0 4px}.mu{color:var(--mu);font-size:14px}
+.bar{height:6px;background:var(--bd);border-radius:9px;margin:10px 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.q{font-size:18px;font-weight:600;margin:6px 0 14px}
+.o{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--bd);border-radius:10px;padding:12px 14px;margin:8px 0;font:inherit;color:inherit;cursor:pointer}
+.o:hover:not(:disabled){border-color:var(--ac);background:#f3f7ff}
+.o.ok{border-color:var(--ok);background:var(--okb)}.o.no{border-color:var(--no);background:var(--nob)}
+.h{margin-top:12px;border:1.5px dashed #f0b429;background:#fff8e6;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:15px}
+.nav{display:flex;gap:8px;margin-top:16px;justify-content:space-between;flex-wrap:wrap}
+.b{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;cursor:pointer}
+.b.g{background:var(--bg);color:var(--tx);border:1.5px solid var(--bd)}.b:disabled{opacity:.4;cursor:default}
+.g40{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.g40 button{width:34px;height:34px;border-radius:8px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);font:600 14px system-ui,Arial,sans-serif;padding:0;cursor:pointer}
+.g40 .ok{background:var(--ok);color:#fff;border-color:var(--ok)}.g40 .no{background:var(--no);color:#fff;border-color:var(--no)}.g40 .cur{outline:2px solid var(--ac)}
+.sc{font-size:40px;font-weight:700;text-align:center;margin:8px 0}
+.m{border-left:4px solid var(--no);background:var(--nob);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:15px}
+</style></head><body><div class="w"><div class="card" id="app"></div></div>
+<script>
+const D=[
+["Neytral çıxışlı üçfazalı düzləndiricilərdə neçə ventil istifadə olunur?","3 ventil","2 ventil","4 ventil","6 ventil"],
+["Hər ventil periodun hansı hissəsində açıq olur?","Periodun 1/3 hissəsində, yəni 120°","Periodun 1/2 hissəsində, yəni 180°","Periodun 1/6 hissəsində, yəni 60°","Periodun 2/3 hissəsində, yəni 240°"],
+["Neytral çıxışlı üçfazalı düzləndiricidə orta gərginlik?","(3√6/2π)·U₂ ≈ 1,17·U₂","≈ 0,9·U₂","≈ 0,45·U₂","≈ 2,34·U₂"],
+["Neytral çıxışlı üçfazalı sxemin digər adı?","Mitkeviç sxemi","Larionov sxemi","Qrets sxemi","Latur sxemi"],
+["Neytral çıxışlı sxemdə transformatorun birinci dolaqları necə birləşdirilir?","Ulduz (Y) və ya üçbucaq (Δ)","Yalnız ulduz (Y)","Yalnız üçbucaq (Δ)","Yalnız zigzaq"],
+["Neytral çıxışlı sxemdə ikinci dolaq hansı sxemlə birləşdirilir?","Yalnız ulduz (Y), ucları neytral nöqtə yaradır","Yalnız üçbucaq (Δ)","Ulduz (Y) və ya üçbucaq (Δ)","Yalnız açıq üçbucaq"],
+["a fazasının potensialı ən yüksəkdir: hansı diod açılır?","VD₁; a → VD₁ → Rᵧ → neytral nöqtə","VD₂; a → VD₂ → Rᵧ → neytral nöqtə","VD₃; a → VD₃ → Rᵧ → neytral nöqtə","VD₁ və VD₂ eyni anda açılır"],
+["b fazasının potensialı ən yüksəkdir: hansı diod açılır?","VD₂; b → VD₂ → Rᵧ → neytral nöqtə","VD₁; b → VD₁ → Rᵧ → neytral nöqtə","VD₃; b → VD₃ → Rᵧ → neytral nöqtə","VD₂ və VD₃ eyni anda açılır"],
+["c fazasının potensialı ən yüksəkdir: hansı diod açılır?","VD₃; c → VD₃ → Rᵧ → neytral nöqtə","VD₁; c → VD₁ → Rᵧ → neytral nöqtə","VD₂; c → VD₂ → Rᵧ → neytral nöqtə","VD₁ və VD₃ eyni anda açılır"],
+["Neytral çıxışlı sxemdə əks gərginliyin maksimumu?","√6·U₂ ≈ 2,092·U_d","2·U₂m ≈ 3,14·U_d","√2·U₂ ≈ 1,57·U_d","U₂ ≈ 0,85·U_d"],
+["Neytral çıxışlı üçfazalı sxemdə döyünmə əmsalı?","K_d ≈ 0,25","K_d ≈ 0,057","K_d ≈ 0,67","K_d ≈ 1,57"],
+["Üçfazalı körpü sxemində neçə diod var?","6 diod","3 diod","4 diod","12 diod"],
+["Üçfazalı körpü sxemində qruplar?","2 qrup: anod (VD₁,VD₃,VD₅) və katod (VD₂,VD₄,VD₆)","2 qrup: anod (VD₁,VD₂,VD₃) və katod (VD₄,VD₅,VD₆)","3 qrup: hər faza üçün bir qrup","Qrup yoxdur, bütün diodlar eynidir"],
+["Üçfazalı körpü sxeminin digər adı?","Larionov sxemi","Mitkeviç sxemi","Qrets sxemi","Latur sxemi"],
+["Üçfazalı körpü düzləndiricidə döyünmə əmsalı?","K_d ≈ 0,057","K_d ≈ 0,25","K_d ≈ 0,67","K_d ≈ 0,5"],
+["Üçfazalı körpüdə birinci və ikinci dolaqlar necə birləşdirilir?","Hər ikisi ulduz (Y) və ya üçbucaq (Δ)","Hər ikisi yalnız ulduz (Y)","Birinci Y, ikinci yalnız Δ","Birinci yalnız Δ, ikinci yalnız Y"],
+["Hamarlayıcı süzgəclər nədir?","Düzləndiricinin çıxışındakı döyünən gərginlik toplananını azaldan qurğular","Çıxış gərginliyini bir neçə dəfə artıran qurğular","Dəyişən cərəyanı sabit cərəyana çevirən qurğular","Şəbəkə tezliyini artıran qurğular"],
+["Hamarlayıcı süzgəclər hansı elementlər üzərində qurulur?","Kondensator (C), drossel (L) və rezistor (R)","Yalnız tiristor və tranzistor","Yalnız transformator və diod","Yalnız stabilitron və rele"],
+["Hamarlayıcı süzgəc kimi hansı sadə sxemlər istifadə olunur?","C, L, RC və LC süzgəcləri","Yalnız tiristorlu süzgəclər","Yalnız transformatorlu süzgəclər","Yalnız yarımkeçirici diod süzgəcləri"],
+["Süzgəcin parametr və sxemini seçmək üçün nə bilinməlidir?","Döyünmə tezliyi, tələb olunan döyünmə/hamarlama əmsalı, yük müqaviməti və ya yük cərəyanı","Yalnız transformatorun kütləsi","Yalnız diodun istehsalçısı","Yalnız şəbəkənin gərginliyi"],
+["Hansı hamarlayıcı süzgəc daha yaxşı energetik göstəricilərə malikdir?","LC süzgəci; RC-də rezistorda əlavə itki olur","RC süzgəci; çünki sadədir","Yalnız C süzgəci; itkisi sıfırdır","Rezistorlu süzgəc; itki yoxdur"],
+["Hamarlayıcı süzgəclər haqqında düzgün variantlar?","1 və 3: çıxış gərginliyini hamarlayır; əsas harmonikanın süzülməsinə hesablanır","2 və 4: yuxarı tezlikli süzgəcdir; amplitudun sabit qiymətə nisbətini göstərir","1 və 4","2 və 3"],
+["LC süzgəci ilə hamarlamaq üçün hansı şərtlər ödənməlidir?","X_C ≪ Rᵧ və X_C₁ ≪ X_L","X_C ≫ Rᵧ və X_C₁ ≫ X_L","X_C = Rᵧ və X_C₁ = X_L","X_L ≪ Rᵧ və X_C ≫ X_L"],
+["RC süzgəcində kondensatorun dolub-boşalması necə baş verir?","Diod açılanda sürətlə dolur, bağlananda Rᵧ üzərindən yavaş boşalır; τ = C·Rᵧ","Diod açılanda yavaş dolur, bağlananda sürətlə boşalır; τ = L/Rᵧ","Həmişə eyni sürətlə dolub boşalır; τ = C/Rᵧ","Heç vaxt boşalmır; τ = C+Rᵧ"],
+["Hamarlama əmsalı nədir?","Giriş döyünmə əmsalının çıxış döyünmə əmsalına nisbəti: K_h = K_d,giriş / K_d,çıxış","Çıxış döyünmə əmsalının giriş döyünmə əmsalına nisbəti","Orta gərginliyin əks gərginliyə nisbəti","Yük cərəyanının orta cərəyana nisbəti"],
+["Körpüdə t₁ intervalı: ən yüksək potensial a fazasındadır. Cərəyan yolu?","a → VD₂ → Rᵧ → VD₃ → b; ən aşağı potensial b-dədir","a → VD₁ → Rᵧ → VD₄ → b; ən aşağı potensial b-dədir","a → VD₂ → Rᵧ → VD₅ → c; ən aşağı potensial c-dədir","a → VD₆ → Rᵧ → VD₃ → b; ən aşağı potensial b-dədir"],
+["Körpüdə t₂ intervalı: ən yüksək potensial b fazasındadır. Cərəyan yolu?","b → VD₄ → Rᵧ → VD₅ → c; ən aşağı potensial c-dədir","b → VD₂ → Rᵧ → VD₃ → a; ən aşağı potensial a-dadır","b → VD₆ → Rᵧ → VD₁ → a; ən aşağı potensial a-dadır","b → VD₄ → Rᵧ → VD₃ → c; ən aşağı potensial c-dədir"],
+["Körpüdə t₃ intervalı: ən yüksək potensial c fazasındadır. Cərəyan yolu?","c → VD₆ → Rᵧ → VD₁ → a; ən aşağı potensial a-dadır","c → VD₄ → Rᵧ → VD₅ → b; ən aşağı potensial b-dədir","c → VD₂ → Rᵧ → VD₃ → a; ən aşağı potensial a-dadır","c → VD₆ → Rᵧ → VD₅ → b; ən aşağı potensial b-dədir"],
+["Körpüdə t₃ intervalı, ən aşağı potensial b fazasındadır. Cərəyan yolu?","c → VD₆ → Rᵧ → VD₃ → b","c → VD₆ → Rᵧ → VD₁ → a","c → VD₄ → Rᵧ → VD₅ → b","c → VD₂ → Rᵧ → VD₃ → b"],
+["Birfazalı körpüdə ikinci yarımperiodda c nöqtəsinin potensialı a-dan yüksəkdir. Hansı ventillər açılır?","VD₂ və VD₄; c → VD₂ → Rᵧ → VD₄ → a","VD₁ və VD₃; c → VD₁ → Rᵧ → VD₃ → a","VD₁ və VD₄; c → VD₁ → Rᵧ → VD₄ → a","VD₂ və VD₃; c → VD₂ → Rᵧ → VD₃ → a"],
+["Orta nöqtəli sxemdə birinci yarımperiodda (0–π) hansı diod açılır?","VD₁ açılır, VD₂ bağlıdır; cərəyan dolağın yuxarı yarısından keçir","VD₂ açılır, VD₁ bağlıdır; cərəyan dolağın aşağı yarısından keçir","VD₁ və VD₂ eyni anda açılır","Hər iki diod bağlı qalır"],
+["Aktiv yükdə biryarımperiodlu düzləndiricidə orta gərginlik?","U_d = U₂m/π ≈ 0,318·U₂m ≈ 0,45·U₂","U_d = 2U₂m/π ≈ 0,637·U₂m ≈ 0,9·U₂","U_d = U₂m ≈ 1,41·U₂","U_d = U₂m/2 ≈ 0,5·U₂m"],
+["Orta nöqtəli ikiyarımperiodlu düzləndiricidə əks gərginliyin amplitudu?","U_əks.max = 2·U₂m = π·U_d ≈ 3,14·U_d","U_əks.max = U₂m = 1,57·U_d","U_əks.max = √6·U₂ ≈ 2,092·U_d","U_əks.max = U₂m/π ≈ 0,318·U_d"],
+["Birfazalı körpüdə birinci yarımperiodda a nöqtəsi c-dən yüksəkdir. Hansı ventillər açılır?","VD₁ və VD₃; a → VD₁ → Rᵧ → VD₃ → c","VD₂ və VD₄; a → VD₂ → Rᵧ → VD₄ → c","VD₁ və VD₄; a → VD₁ → Rᵧ → VD₄ → c","VD₂ və VD₃; a → VD₂ → Rᵧ → VD₃ → c"],
+["Orta nöqtəli sxemdə ikinci yarımperiodda (π–2π) hansı diod açılır?","VD₂ açılır, VD₁ bağlıdır; cərəyan dolağın aşağı yarısından keçir","VD₁ açılır, VD₂ bağlıdır; cərəyan dolağın yuxarı yarısından keçir","VD₁ və VD₂ eyni anda açılır","Hər iki diod bağlı qalır"],
+["Birfazalı körpü sxeminə AİD OLMAYAN fikirlər hansılardır?","3, 5 və 8","1, 2 və 4","2, 6 və 7","1, 4 və 6"],
+["Neytral çıxışlı üçfazalı düzləndiricidə orta gərginlik (təkrar düstur)?","(3√6/2π)·U₂ ≈ 1,17·U₂","(3√2/π)·U₂ ≈ 1,35·U₂","(2√2/π)·U₂ ≈ 0,9·U₂","√6·U₂ ≈ 2,45·U₂"],
+["İnduktiv süzgəcin hamarlama əmsalı?","K_h ≈ √[Rᵧ² + (m·ω₀·L)²] / Rᵧ","K_h ≈ m·ω₀·Rᵧ·C","K_h ≈ m·ω₀·L·C","K_h ≈ Rᵧ / (m·ω₀·L)"],
+["Tutum süzgəcinin hamarlama əmsalı?","K_h ≈ m·ω₀·Rᵧ·C","K_h ≈ √[Rᵧ² + (m·ω₀·C)²] / Rᵧ","K_h ≈ Rᵧ / (m·ω₀·C)","K_h ≈ m·ω₀·L·C"],
+["İnduktiv (L) süzgəclə hamarlamaq üçün şərt?","X_L = m·ω₀·L ≫ Rᵧ","X_L = m·ω₀·L ≪ Rᵧ","X_L = Rᵧ","X_C ≫ Rᵧ"]
+];
+const N=D.length,S=new Array(N).fill(-1),H=new Array(N).fill(false);
+const O=D.map((d,i)=>{const w=d.slice(2),p=i%4;w.splice(p,0,d[1]);return w});
+const C=D.map((d,i)=>i%4);
+let cur=0,fin=false,ac;
+function snd(ok){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;
+const tone=(f,s,d,ty)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.15,t+s);g.gain.exponentialRampToValueAtTime(.001,t+s+d);o.connect(g);g.connect(ac.destination);o.start(t+s);o.stop(t+s+d)};
+if(ok){tone(660,0,.15,'sine');tone(880,.12,.25,'sine')}else{tone(180,0,.3,'sawtooth');tone(130,.15,.3,'sawtooth')}}catch(e){}}
+function pick(j){if(S[cur]>=0)return;S[cur]=j;snd(j==C[cur]);render()}
+function go(i){cur=Math.max(0,Math.min(N-1,i));render()}
+function render(){const a=document.getElementById('app');
+if(fin){const r=S.filter((s,i)=>s==C[i]).length,sk=S.filter(s=>s<0).length;
+let m=D.map((d,i)=>S[i]==C[i]?'':`<div class="m"><b>Sual ${i+1}.</b> ${d[0]}<br><span class="mu">Cavabın:</span> ${S[i]<0?'<i>cavablanmayıb</i>':O[i][S[i]]}<br><span class="mu">Düzgün:</span> <b>${d[1]}</b></div>`).join('');
+a.innerHTML=`<h1>Nəticə</h1><div class="sc">${r} / ${N}</div><p class="mu" style="text-align:center">Düzgün: ${r} · Səhv: ${N-r-sk} · Cavablanmayıb: ${sk} · ${Math.round(r/N*100)}%</p><h1 style="margin-top:16px">${N-r?'Səhvlər (sıra ilə)':'Səhv yoxdur, əla!'}</h1>${m}<div class="nav"><button class="b g" onclick="fin=false;render()">Suallara qayıt</button><button class="b" onclick="S.fill(-1);H.fill(false);cur=0;fin=false;render()">Yenidən başla</button></div>`;return}
+const d=D[cur],s=S[cur],done=s>=0;
+a.innerHTML=`<h1>EQQ · 3-cü kollokvium</h1><div class="mu">Sual ${cur+1} / ${N}</div><div class="bar"><i style="width:${(cur+1)/N*100}%"></i></div><div class="q">${d[0]}</div>`+
+O[cur].map((t,j)=>`<button class="o ${done?(j==C[cur]?'ok':j==s?'no':''):''}" ${done?'disabled':''} onclick="pick(${j})">${'ABCD'[j]}) ${t}</button>`).join('')+
+`<div class="h" onclick="H[cur]=true;render()">${H[cur]?'💡 Sənəddə cavab: <b>'+d[1]+'</b>':'💡 İpucu: sənəddəki cavabı görmək üçün bas'}</div>
+<div class="nav"><button class="b g" onclick="go(cur-1)" ${cur?'':'disabled'}>← Əvvəlki</button>${cur==N-1?'<button class="b" onclick="fin=true;render()">Nəticəni göstər</button>':'<button class="b" onclick="go(cur+1)">Növbəti →</button>'}</div>
+<div class="g40">${D.map((_,i)=>`<button class="${S[i]<0?'':S[i]==C[i]?'ok':'no'} ${i==cur?'cur':''}" onclick="go(${i})">${i+1}</button>`).join('')}</div>
+<div class="nav"><span class="mu">Cavablanıb: ${S.filter(x=>x>=0).length}/${N}</span><button class="b g" onclick="fin=true;render()">Testi bitir</button></div>`}
+render();
+</script></body></html>
