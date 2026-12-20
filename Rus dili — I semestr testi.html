@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8">
+<title>Rus dili — I semestr testi</title>
+<meta name="claude:search" content="Rus dili I semestr imtahan sualları üçün variantlı test. Sualları irəli-geri çevirmək, ipucu qutusu, düz və səhv cavab səsləri və sonda səhvlərin siyahısı var. Açıq, ağ rəngli quiz səhifəsi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f8fc;--card:#fff;--tx:#1b2433;--mu:#6b7686;--bd:#dde3ee;--ac:#2f6fed;--ok:#1a9d57;--okb:#e6f7ee;--er:#d93a3a;--erb:#fdecec;--hi:#fff7df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.w{max-width:680px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--mu);font-size:14px}
+.bar{height:6px;background:var(--bd);border-radius:9px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;box-shadow:0 2px 10px #1b24330d}
+.q{font-size:20px;font-weight:600;margin:0 0 16px}
+.tr{color:var(--mu);font-size:15px;margin:-6px 0 14px}
+.opt{display:block;width:100%;text-align:left;padding:13px 15px;margin:9px 0;background:#fff;border:1.5px solid var(--bd);border-radius:12px;font:inherit;color:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ac);background:#f1f6ff}
+.opt.ok{background:var(--okb);border-color:var(--ok)}.opt.er{background:var(--erb);border-color:var(--er)}
+.opt:disabled{cursor:default}
+.opt.hl{background:#fff3b0!important;border-color:#e0b000!important}
+.hint{margin-top:12px;border:1.5px dashed #e0b84a;background:var(--hi);border-radius:12px;padding:11px 14px;cursor:pointer;font-size:15px}
+.hint b{color:#8a6500}
+.nav{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;padding:12px;border-radius:12px;border:1.5px solid var(--bd);background:#fff;font:inherit;font-weight:600;color:var(--tx);cursor:pointer}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}.btn:disabled{opacity:.4;cursor:default}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.dots span{width:26px;height:26px;border-radius:7px;background:#fff;border:1px solid var(--bd);font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.dots .d1{background:var(--okb);border-color:var(--ok)}.dots .d0{background:var(--erb);border-color:var(--er)}.dots .cur{outline:2px solid var(--ac)}
+.score{font-size:42px;font-weight:700;text-align:center;margin:6px 0}
+.err{border-left:4px solid var(--er);background:#fff;border-radius:8px;padding:10px 12px;margin:10px 0;border:1px solid var(--bd);border-left:4px solid var(--er)}
+.err small{color:var(--mu)}
+</style></head><body><div class="w" id="app"></div>
+<script>
+const R=`1|Художник … картину|рисует|рисуют|рисую|рисуешь|Художник kişi cinsində təkdir.
+2|Найдите лишнее слово: май, декабрь, весна, сентябрь, июль, март|весна|май|июль|март|Qalanları aylardır, весна fəsildir.
+3|Укажите одушевлённое имя существительное|человек|стол|окно|книга|Canlılara «Кто?» sualı verilir.
+4|« … это ручка?»|Что|Кто|Где|Когда|Əşya haqqında «Что?» soruşulur.
+5|Антоним к слову «говорить»|молчать|кричать|петь|читать|
+6|Род существительного «письмо»|средний род|мужской род|женский род|общий род|«Оно» ilə işlənir.
+7|Род существительного «шампунь»|мужской род|женский род|средний род|общий род|«Он» ilə işlənir.
+8|Какая часть слова меняет форму, но не образует новое слово?|окончание|корень|приставка|суффикс|Sonluq formanı dəyişir.
+9|В каком слове есть нулевое окончание?|стол|мама|окно|книга|Sənəddə: стол / дом.
+10|В каком слове звуков больше, чем букв?|ёлка|день|мать|стол|«Ё» əvvəldə [йо] — iki səs.
+11|Слово, в котором все согласные звуки мягкие|дети|стол|мама|дом|
+12|Какой звук в слове «сбор» на месте «с» (озвончение)?|[з]|[с]|[б]|[п]|
+13|Что изучает лексикология?|словарный состав языка|звуки речи|части речи|словосочетания|
+14|Слова, имеющие одно значение|однозначные слова|многозначные слова|омонимы|синонимы|
+15|Слова, имеющие несколько значений|многозначные слова|однозначные слова|антонимы|синонимы|
+16|Выберите однозначные слова|термометр|ключ|лист|ручка|Sənəddə nümunə kimi verilib.
+17|Выберите многозначные слова|ключ|термометр|микроскоп|тетрадь|Sənəddə nümunə kimi verilib.
+18|Слова, различные по звучанию и имеющие противоположное значение|антонимы|синонимы|омонимы|паронимы|
+19|Что изучает морфология?|части речи|звуки|словарный состав|предложения|
+21|На какой вопрос отвечают слова: Медведь, карандаш, ворона, мышь, подснежник.|Кто? — медведь, ворона, мышь; Что? — карандаш, подснежник|Кто? — карандаш, подснежник; Что? — медведь, ворона, мышь|Кто? — все эти слова|Что? — все эти слова|Canlılara «Кто?», cansızlara «Что?» sualı verilir.
+22|Сколько в русском алфавите букв?|33|32|31|34|
+23|Найдите антонимы|день — ночь|день — сутки|дом — квартира|большой — крупный|
+24|Сколько склонений в русском языке?|три|два|четыре|пять|
+25|… женщина, птица, погода?|она|он|оно|они|
+26|Определите склонение существительного «конь»|II склонение|I склонение|III склонение|разносклоняемое|
+27|В каком падеже существительное никогда не употребляется с предлогом?|именительный|родительный|дательный|предложный|
+28|Если существительное обозначает людей или животных, оно отвечает на вопрос…|Кто?|Что?|Где?|Какой?|
+29|Век живи, век …|учись|гуляй|спи|работай|
+30|Слово, в котором звуков меньше, чем букв|день|ёлка|яма|юла|«Ь» ayrıca səs bildirmir.
+31|В каком падеже существительное всегда употребляется с предлогом?|предложный|винительный|творительный|именительный|
+32|В каком слове буква Ю обозначает два звука?|юла|люк|пюре|тюль|
+33|Подберите антоним к слову «худой»|толстый|тонкий|слабый|маленький|
+34|«На краю земли», «Надуть губы» — это…|фразеологизмы|пословицы|загадки|антонимы|
+35|Сколько звуков в слове «варенье»?|7|6|8|5|
+36|Ряд, где только одушевлённые существительные|мальчик, собака, кошка|стол, кошка, дом|книга, мальчик, окно|дерево, собака, парта|
+37|Слово женского рода|книга|стол|окно|дом|
+38|В каком слове все согласные мягкие?|тень|стол|мама|дом|Sənəddə variantlar verilməyib, bu sual əlavə edilib.
+39|Укажите одушевлённое имя существительное|учитель|стул|дом|окно|
+40|Существительное I склонения|мама|конь|ночь|окно|
+41|Сколько всего частей речи?|10|8|12|9|
+42|Части речи изучает…|морфология|фонетика|лексика|орфография|
+43|Какие слова можно поставить к существительным среднего рода?|моё, оно|мой, он|моя, она|мои, они|
+44|Фонетика изучает…|звуки речи|части речи|слова|предложения|
+45|Какие буквы могут обозначать два звука?|Е, Ё, Ю, Я|А, О, У, Ы|Б, В, Г, Д|Ь, Ъ|
+46|Служебные части речи: 1) междометие 2) глагол 3) союз 4) предлог 5) частица|3, 4, 5|1, 2, 3|2, 3, 4|1, 4, 5|
+47|Укажите неодушевлённое существительное|стол|кот|учитель|птица|
+48|Антоним к слову «дешёвый»|дорогой|мелкий|плохой|новый|
+49|Укажите ошибку|Книга — он|Стол — он|Мама — она|Окно — оно|Sənəddə variantlar verilməyib, bu sual əlavə edilib.
+50|Перевод «Вы любите читать книги?»|Do you like reading books?|Do you write books?|Are you reading a book?|Where do you buy books?|
+51|Без муки нет и …|науки|скуки|руки|звуки|
+52|«Ахиллесова пята» — это…|слабое место|сильная сторона|быстрый бег|старая рана|Zəif cəhət deməkdir.
+53|«Собака лает, караван проходит» — azərbaycanca|İt hürər, karvan keçər|Yol gedən azmaz|Bir əldə səs çıxmaz|Qonaq qonağı sevməz|
+54|Перевод «Мне нравится проводить время с друзьями»|I like spending time with friends|I hate working with friends|I am meeting my friend|I like reading with friends|
+55|Раздел науки о языке, изучающий слово и словарный состав|лексикология|фонетика|морфология|орфоэпия|
+56|Существительное общего рода|умница|стол|книга|окно|
+57|Если существительное относится и к мужскому, и к женскому роду, оно…|общего рода|среднего рода|только мужского рода|без рода|
+58|Найдите ошибку|Мой тетрадь|Добрый день|Красная машина|Моё письмо|Sənəddə variantlar verilməyib, bu sual əlavə edilib.
+59|Какие существительные не имеют рода?|употребляющиеся только во множественном числе|мужского рода|женского рода|среднего рода|Məs. «ножницы».
+60|Какие слова можно поставить к существительным женского рода?|моя, она|мой, он|моё, оно|мои, они|
+61|Определите правильный вариант: Добрый (день, душа, утро).|добрый день|добрая день|доброе день|добрый душа|«День» kişi cinsindədir.
+62|Какой падеж отвечает на вопросы Кого? Чего?|родительный|дательный|винительный|творительный|
+63|Какое слово относится к II склонению?|стол|мама|ночь|мышь|
+64|Какие слова можно поставить к существительным среднего рода?|моё, оно|мой, он|моя, она|мои, они|
+65|Какое слово относится к общему роду?|сирота|стол|мама|окно|
+66|Существительное мужского рода|стол|книга|окно|мама|
+67|Перевод «Я просыпаюсь в семь часов утра»|I wake up at seven o’clock in the morning|I go to bed at seven in the evening|I have breakfast at seven|I come home at seven|
+68|Антоним к слову «пустой»|полный|тихий|старый|лёгкий|
+69|Синоним к слову «врач»|доктор|учитель|больной|аптека|
+70|Словосочетание с переносным значением|золотые руки|золотое кольцо|золотая цепь|золотые часы|
+71|«Учитель … детей»|учит|учат|учу|учишь|
+72|Слово, употребляемое только в единственном числе|молоко|ножницы|брюки|часы|
+73|Сколько гласных звуков в русском языке?|6|10|5|7|
+74|Перевод «Друзья вышли из театра»|Friends came out of the theatre|Friends went to the theatre|Friends are in the theatre|Friends like theatre|
+75|Какого признака нет у существительного?|время|род|число|падеж|Zaman felə aiddir.
+76|Выберите нужный вопрос к выделенным словам «Отец встретил меня на вокзале».|отец — Кто?; меня — Кого?; на вокзале — Где?|отец — Что?; меня — Кому?; на вокзале — Куда?|отец — Кого?; меня — Кто?; на вокзале — Откуда?|отец — Кто?; меня — Кем?; на вокзале — Когда?|Mənbədə hansı sözlərin vurğulandığı görünmür.
+77|На какой вопрос отвечают неодушевлённые существительные?|Что?|Кто?|Где?|Какой?|
+78|Существительное, употребляемое только во множественном числе|ножницы|стол|окно|книга|
+79|Выделите имя существительное|стол|красивый|читать|быстро|Sənəddə variantlar verilməyib, bu sual əlavə edilib.
+80|«У … есть свободное время вечером?»|тебя|ты|тебе|тобой|
+81|Слова одной части речи, разные по звучанию, но близкие по значению|синонимы|антонимы|омонимы|фразеологизмы|
+82|Что отличает имя существительное от других частей речи?|обозначает предмет и отвечает на вопросы Кто? Что?|обозначает действие и отвечает на вопрос Что делать?|обозначает признак и отвечает на вопрос Какой?|обозначает число и отвечает на вопрос Сколько?|
+83|В каком слове все согласные твёрдые?|стол|тень|дети|лень|Sənəddə variantlar verilməyib, bu sual əlavə edilib.
+84|На какой вопрос отвечает родительный падеж?|Кого? Чего?|Кому? Чему?|Кого? Что?|Кем? Чем?|
+85|Сколько падежей в русском языке?|6|5|7|4|
+86|В каком слове после Ц пишется «и»?|цирк|цыплёнок|цыган|цыпочки|Sənəddə variantlar verilməyib, bu sual əlavə edilib.
+87|Словарный состав языка изучает…|лексикология|фонетика|морфология|графика|
+88|Цыплят … считают|по осени|по весне|по лету|по зиме|
+89|В какой пословице нет антонимов?|Дело мастера боится|Ученье — свет, а неученье — тьма|Старый друг лучше новых двух|Тяжело в учении, легко в бою|Sənəddə variantlar verilməyib, bu sual əlavə edilib.
+90|Какое слово относится к III склонению?|ночь|конь|мама|стол|
+91|На вопрос Что? отвечает слово|стол|врач|кошка|девочка|
+92|«Семь раз отмерь, один раз отрежь» — azərbaycanca|Yeddi ölç, bir biç|Tələsən, tez yorularsan|Bir əldə səs çıxmaz|Gec olsun, güc olmasın|
+93|Раздел науки о языке, изучающий звуки речи|фонетика|лексикология|морфология|синтаксис|
+94|На вопрос Что? отвечает слово|книга|мальчик|птица|учитель|
+95|«Я вспомнил … имя»|его|свой|ему|ним|
+96|«Фарид знает … новый адрес?»|свой|его|ему|моё|
+97|Выберите верное утверждение|Существительное отвечает на вопросы Кто? Что?|Существительное обозначает действие|Существительное обозначает признак|Существительное бывает только мужского рода|Sənəddə variantlar verilməyib, bu sual əlavə edilib.
+98|Сколько букв и звуков в слове «разъезд»?|7 букв, 7 звуков|7 букв, 6 звуков|6 букв, 7 звуков|6 букв, 6 звуков|«Ъ» səs vermir, «Е» iki səs verir.
+99|Род существительных: стол, путь, папа, тюль, шампунь, рояль|все мужского рода|все женского рода|все среднего рода|разного рода|
+100|«Бить баклуши» означает…|бездельничать|работать|драться|учиться|
+101|« … друг помог мне с переводом»|Мой|Моя|Моё|Мои|
+102|Какие слова можно поставить к существительным женского рода?|моя, она|мой, он|моё, оно|мои, они|
+103|Антоним к слову «закрытый»|открытый|узкий|тёмный|новый|
+104|В прямом значении употреблено слово «бегут» в словосочетании|дети бегут|годы бегут|мысли бегут|дни бегут|
+105|Ряд существительных женского рода|книга, мама, школа, девушка|стол, мама, школа|книга, дом, окно|мама, папа, дедушка|
+106|Существительное общего рода|неряха|мальчик|девочка|стол|
+107|Определите правильный вариант: красный …|красный цветок|красный машина|красный пальто|красная цветок|
+108|Части речи изучает|морфология|фонетика|лексика|графика|
+109|Имя существительное — это …|часть речи, которая обозначает предмет и отвечает на вопросы Кто? Что?|часть речи, которая обозначает действие|часть речи, которая обозначает признак предмета|часть речи, которая обозначает число|
+110|«Мой брат работает в больнице. … доктор»|Он|Она|Оно|Они|
+111|Если существительное относится и к мужскому, и к женскому роду, оно…|общего рода|среднего рода|только мужского рода|без рода|
+112|Антоним к слову «слабый»|сильный|тихий|добрый|мокрый|
+113|На какие вопросы отвечает имя существительное?|Кто? Что?|Что делать? Что сделать?|Какой? Какая?|Сколько? Который?|
+114|Укажите неодушевлённое существительное|карандаш|мальчик|собака|учитель|
+115|Лексика изучает …|словарный состав языка|звуки речи|части речи|словосочетания|
+116|Перевод «Где ты живёшь?»|Where do you live?|Who are you?|When do you live?|What do you eat?|
+117|Сколько всего частей речи?|10|8|12|9|
+118|Перевод «Какой твой любимый фильм?»|What is your favorite movie?|Who is your favorite actor?|Where is your movie?|When is the film?|
+119|Существительное общего рода|плакса|стол|окно|мальчик|
+120|В прямом значении употреблено слово «мягкий» в…|мягкая подушка|мягкий характер|мягкая зима|мягкий голос|`.split("\n").map(l=>{const a=l.split("|");return{n:a[0],q:a[1],c:a[2],o:a.slice(2,6),h:a[6]||""}});
+const F=`1|Выберите верный вариант. «Художник … картину».
+2|Найдите лишнее слово: Май, декабрь, весна, сентябрь, июль, март.
+3|Укажите, одушевленное имя существительное.
+4|Вставьте нужный вопрос « … это ручка?»
+5|Подберите антоним к слову «говорить».
+6|Укажи род существительного «письмо».
+7|Укажи род существительного «шампунь».
+8|Какая часть слова не образует новое слово, а меняет его форму?
+9|В каком слове есть нулевое окончание?
+10|В каком слове звуков больше, чем букв?
+11|Укажите слово, в котором все согласные звуки мягкие.
+12|Какой звук пишется на месте выделенной буквы в слове «сбор» (озвончение)?
+13|Что изучает лексикология?
+14|Как называются слова, имеющие одно значение?
+15|Как называются слова, имеющие несколько значений?
+16|Выберите однозначные слова.
+17|Выберите многозначные слова.
+18|Как называются слова, различные по звучанию и имеющие противоположное значение?
+19|Что изучает морфология?
+22|Сколько в русском алфавите букв?
+23|Найдите антонимы.
+24|Сколько склонений в русском языке?
+25|Выбери правильный ответ: … женщина, птица, погода?
+26|Определите склонение существительного конь.
+27|В каком падеже имя существительное никогда не употребляется с предлогом?
+28|Если имя существительное обозначает людей или животных, оно отвечает на вопрос...
+29|Дополните пословицу. Век живи, век ... .
+30|Найдите слово, в котором звуков меньше, чем букв.
+31|В каком падеже имя существительное всегда употребляется с предлогом?
+32|В каком слове буква Ю обозначает два звука?
+33|Подберите антоним к слову худой:
+34|«На краю земли», «Надуть губы» - это?
+35|Сколько звуков в слове варенье?
+36|Укажите ряд, в котором перечислены только одушевленные имена существительные.
+37|Укажите слово, которое относится к женскому роду.
+38|В каком слове все согласные мягкие?
+39|Укажите одушевлённое имя существительное.
+40|Укажите существительное I склонения.
+41|Сколько всего частей речи?
+42|Части речи изучает:
+43|Какие слова можно поставить к именам существительным среднего рода?
+44|Фонетика изучает:
+45|Какая буква обозначает два звука?
+46|Укажите служебные части речи. 1) Междометие; 2) Глагол; 3) Союз; 4) Предлог; 5) Частица.
+47|Укажите неодушевленное существительное.
+48|Антоним к слову «Дешёвый».
+49|Укажите ошибку.
+50|Выберите правильный вариант перевода «Вы любите читать книги?»
+51|Дополните пословицу. Без муки нет и ... .
+52|«Ахиллесова пята» - это?
+53|Как русская пословица «Собака лает, караван проходит» на азербайджанском языке звучит?
+54|Выберите правильный вариант перевода «Мне нравится проводить время с друзьями».
+55|Раздел науки о языке, в котором изучаются слово и словарный состав, называется:
+56|Какое из перечисленных существительных является существительным общего рода?
+57|Если существительное может быть отнесено к мужскому и женскому роду, это существительное:
+58|Найдите ошибку.
+59|Какое из существительных не имеет рода?
+60|Какие слова можно поставить к именам существительным женского рода?
+62|Какой падеж отвечает на вопросы Кого? Чего?
+63|Какое слово относится к II склонению?
+64|Какие слова можно поставить к именам существительным среднего рода?
+65|Какое слово относится к общему роду?
+66|Укажите существительное мужского рода.
+67|Выберите правильный вариант перевода «Я просыпаюсь в семь часов утра».
+68|Выберите нужный антоним к слову «пустой - ».
+69|Синоним к слову «врач».
+70|Укажите словосочетание с переносным значением.
+71|Выберите верный вариант «Учитель … детей».
+72|Выберите слово, которое употребляется только в единственном числе.
+73|Сколько гласных звуков?
+74|Найдите правильный вариант перевода «Друзья вышли из театра».
+75|Какого признака нет у существительного?
+76|Выберите нужный вопрос к выделенным словам «Отец встретил меня на вокзале».
+77|На какой вопрос отвечает неодушевленные имена существительные?
+78|В каком из вариантов используется существительное, которое употребляется только во множественном числе?
+79|Выделите имя существительное.
+80|Выберите правильный вариант «У … есть свободное время вечером?»
+81|Слова одной и той же части речи, разные по звучанию, но близкие по значению.
+82|Что отличает имя существительное от других частей речи?
+83|В каком слове все согласные твёрдые?
+84|На какой вопрос отвечает родительный падеж?
+85|Сколько падежей в русском языке?
+86|В каком слове пишется и?
+87|Словарный состав языка изучает:
+88|Закончите пословицу «Цыплят … считают».
+89|В какой пословице нет антонимов?
+90|Какое слово относится к III склонению?
+91|На вопрос Что? отвечает слово.
+92|Как русская пословица «Семь раз отмерь, один раз отрежь» на азербайджанском языке звучит?
+93|Раздел науки о языке, в котором изучаются звуки речи, называется:
+94|На вопрос Что? отвечает слово.
+95|Выберите правильный вариант «Я вспомнил … имя».
+96|Выберите правильный вариант «Фарид знает … новый адрес?»
+97|Выберите верное утверждение:
+98|Определите, сколько букв и звуков в слове «разъезд»:
+99|Определите род существительных - стол, путь, папа, тюль, шампунь, рояль:
+100|«Бить баклуши» означает?
+101|Выберите верный вариант. « друг помог с переводом».
+102|Какие слова можно поставить к именам существительным женского рода?
+103|Антоним к слову «закрытый»?
+104|В прямом значении употреблено выделенное слово в словосочетаниях. (бегут)
+105|Укажите ряд существительных женского рода.
+106|Укажите существительное общего рода.
+107|Определите правильный вариант: Красный (цветок, машина, пальто).
+108|Части речи изучает:
+109|Имя существительное – это … .
+110|Заполните предложение. «Мой брат работает в больнице. … доктор».
+111|Если существительное может быть отнесено к мужскому и женскому роду, это существительное:
+112|Выберите нужный антоним «Слабый».
+113|На какие вопросы отвечают Имя существительное?
+114|Укажите неодушевленное существительное.
+115|Лексика изучает ….
+116|Определите правильный перевод «Где ты живёшь?»
+117|Сколько всего частей речи:
+118|Выберите верный перевод «Какой твой любимый фильм?».
+119|Укажите существительное общего рода.
+120|Какое слово употреблено в прямом значении слово? (Мягкий)`;
+F.split("\n").forEach(l=>{const i=l.indexOf("|"),n=l.slice(0,i),q=l.slice(i+1);R.forEach(r=>{if(r.n===n)r.q=q})});
+const H={};`1|рисует — çəkir.|“Художник” kişi cinsində təkdir; fel “рисует” olur.
+2|весна — yaz.|Qalanları aylardır, “весна” isə fəsildir.
+3|человек — insan.|Canlı varlıqlara “Кто?” sualı verilir.
+4|Что это? — Bu nədir?|Əşya haqqında soruşulduğu üçün “Что?” işlənir.
+5|молчать — susmaq.|Antonim əks mənalı sözdür.
+6|средний род — orta cins.|“Письмо” sözü “оно” əvəzliyi ilə işlənir.
+7|мужской род — kişi cinsi.|“Шампунь” sözü “он” ilə işlənir.
+8|окончание — sonluq.|Sonluq sözün qrammatik formasını dəyişir.
+9|стол / дом — masa / ev.|Sözün sonluğunda ayrıca səs və hərf görünməsə də, qrammatik sonluq mövcud ola bilər.
+10|ёлка — yolka.|“Ё” sözün əvvəlində iki səs bildirir: [йо].
+11|дети — uşaqlar.|Bu sözdə samitlər yumşaq tələffüz olunur.
+12|[з].|“С” səsi sonrakı cingiltili [б] səsinin təsiri ilə [з] kimi səslənir.
+13|Словарный состав языка — dilin söz ehtiyatını.|Leksikologiya sözləri və onların mənalarını öyrənir.
+14|однозначные слова — təkmənalı sözlər.|Belə sözlərin bir əsas mənası olur.
+15|многозначные слова — çoxmənalı sözlər.|Bir söz bir neçə əlaqəli məna ifadə edə bilər.
+16|термометр — termometr (nümunə).|Təkmənalı sözün bir mənası olur; variantlar verilmədiyi üçün nümunə göstərilib.
+17|ключ — açar (nümunə).|“Ключ” müxtəlif mənalarda işlənə bilər; variantlar təqdim edilməyib.
+18|антонимы — antonimlər.|Məsələn: большой — маленький (böyük — kiçik).
+19|Части речи — nitq hissələrini.|Morfologiya sözlərin nitq hissəsi kimi xüsusiyyətlərini öyrənir.
+21|Кто? — медведь, ворона, мышь; Что? — карандаш, подснежник.|Canlılara “Кто?”, cansızlara “Что?” sualı verilir.
+22|33 буквы — 33 hərf.|Rus əlifbasında 33 hərf var.
+23|день — ночь (gündüz — gecə).|Antonimlər əks mənalı sözlərdir; variantlar göstərilməyib.
+24|Три — üç.|Rus dilində isimlərin üç hallanma tipi var.
+25|она.|Bu isimlər qadın cinsindədir və “она” əvəzliyi ilə əvəz olunur.
+26|II склонение — II hallanma.|Kişi cinsində olub sıfır sonluqla bitən isimlər II hallanmaya aiddir.
+27|Именительный падеж — adlıq hal.|Adlıq hal adətən mübtəda olur və ön sözlə işlənmir.
+28|Кто? — Kim?|Canlı varlıqları bildirən isimlərə “Кто?” sualı verilir.
+29|учись — öyrən.|Atalar sözü insanın daim öyrənməli olduğunu bildirir.
+30|день — gün.|“Ь” (yumşaltma işarəsi) ayrıca səs bildirmir.
+31|Предложный падеж — yerlik/ön sözlü hal.|Предложный падеж ön sözlə işlənir.
+32|юла — fırlanan oyuncaq.|Sözün əvvəlində Ю [йу] kimi iki səs bildirir.
+33|толстый — kök.|Antonim əks mənalı sözdür.
+34|фразеологизмы — frazeoloji birləşmələr.|Bunlar sabit ifadələrdir və məcazi məna daşıya bilər.
+35|7 звуков — 7 səs.|“Е” hərfi burada yumşaldıcı mövqedədir; sözün səs tərkibi 7 səsdir.
+36|мальчик, собака, кошка — oğlan, it, pişik (nümunə).|Hamısı canlı varlıqları bildirir; variantlar verilməyib.
+37|книга — kitab.|“Книга” sözü “она” ilə işlənir.
+38|Варианты в исходнике не указаны — cavab variantları mənbədə yoxdur.|Dəqiq cavab üçün seçimlər lazımdır.
+39|учитель — müəllim (nümunə).|Müəllim insandır, ona görə “Кто?” sualına cavab verir.
+40|мама — ana.|Qadın cinsində -а ilə bitən isimlər I hallanmaya aiddir.
+41|10 — десять.|Məktəb qrammatikasında 10 nitq hissəsi ayrılır.
+42|морфология — morfologiya.|Morfologiya nitq hissələrini öyrənir.
+43|моё, оно.|Orta cinsli isimlər “моё”, “оно” ilə uyğunlaşır.
+44|звуки речи — nitq səslərini.|Fonetika dilin səslərini öyrənir.
+45|Е, Ё, Ю, Я — müəyyən mövqelərdə.|Bu hərflər sözün əvvəlində, saitdən sonra və bəzi digər mövqelərdə iki səs bildirə bilər.
+46|3, 4, 5 — союз, предлог, частица.|Rus dilində köməkçi nitq hissələrinə bağlayıcı, ön söz və ədat daxildir.
+47|стол — masa.|Masa cansız əşyadır, “Что?” sualına cavab verir.
+48|дорогой — bahalı.|Antonimlər əks mənalı sözlərdir.
+49|Варианты в исходнике не указаны — cavab variantları mənbədə yoxdur.|Variantlar olmadan konkret səhvi müəyyən etmək mümkün deyil.
+50|Do you like reading books?|“Вы” — siz; “любите” — sevirsiniz; “читать книги” — kitab oxumaq.
+51|науки — elm.|“Без муки нет и науки” — zəhmətsiz elm olmaz.
+52|слабое место — zəif yer.|İnsanın zəif cəhətini bildirən sabit ifadədir.
+53|İt hürər, karvan keçər.|Məna: başqalarının sözünə görə öz yolundan dönmə.
+54|I like spending time with friends.|“Мне нравится” — xoşlayıram; “проводить время” — vaxt keçirmək.
+55|лексикология — leksikologiya.|Leksikologiya sözləri və söz ehtiyatını öyrənir.
+56|умница — ağıllı (şəxs).|Ümumi cinsli isim kontekstdən asılı olaraq kişi və qadına aid ola bilər.
+57|общего рода — ümumi cins.|Məsələn, “сирота” həm oğlan, həm qız haqqında işlənə bilər.
+58|Варианты в исходнике не указаны — cavab variantları mənbədə yoxdur.|Variantlar təqdim edilmədiyi üçün konkret cavab seçmək olmur.
+59|Существительные, употребляющиеся только во множественном числе — yalnız cəmdə işlənən isimlər.|Məsələn, “ножницы” sözünün qrammatik cinsi yoxdur.
+60|моя, она.|Qadın cinsli isimlər “моя”, “она” ilə uyğunlaşır.
+61|добрый день — xeyirli gün.|“День” kişi cinsindədir, ona görə “добрый” işlənir.
+62|Родительный падеж — yiyəlik hal.|Yiyəlik hal “Кого? Чего?” suallarına cavab verir.
+63|стол — masa (nümunə).|Kişi cinsli, sıfır sonluqlu isim II hallanmaya aiddir.
+64|моё, оно.|Orta cinsli isimlər bu əvəzliklərlə uyğunlaşır.
+65|сирота — yetim.|Bu söz həm oğlan, həm də qız haqqında işlənə bilər.
+66|стол — masa.|“Стол” sözü “он” ilə işlənir.
+67|I wake up at seven o’clock in the morning.|“Я просыпаюсь” — mən oyanıram; “в семь часов утра” — səhər saat yeddidə.
+68|полный — dolu.|“Пустой” və “полный” əks mənalıdır.
+69|доктор — doktor.|“Врач” və “доктор” yaxın mənalı sözlərdir.
+70|золотые руки — qızıl əllər.|İfadə insanın bacarıqlı olduğunu bildirir, əllərin həqiqətən qızıldan olmasını yox.
+71|учит — öyrədir.|Cümlənin mənasına uyğun feil “учит”dir.
+72|молоко — süd.|“Молоко” adətən yalnız təkdə işlənir.
+73|6 гласных звуков — 6 sait səs.|Rus dilində 6 sait səs var.
+74|Friends came out of the theatre.|“Друзья” — dostlar; “вышли” — çıxdılar; “из театра” — teatrdan.
+75|Время — zaman.|İsmin cins, say və hal kimi qrammatik xüsusiyyətləri var, zaman isə felə aiddir.
+76|отец — Кто?; меня — Кого?; на вокзале — Где?|Sual fərqləndirilən sözə görə seçilir; mənbədə hansı sözlərin vurğulandığı görünmür.
+77|Что? — Nə?|Cansız əşya və anlayışlara “Что?” sualı verilir.
+78|ножницы — qayçı (nümunə).|“Ножницы” yalnız cəm formada işlənir.
+79|Варианты в исходнике не указаны — cavab variantları mənbədə yoxdur.|İsim “Кто? Что?” suallarına cavab verir.
+80|У тебя есть свободное время вечером? — Axşam sənin boş vaxtın var?|“У тебя” — səndə/sənin; cümlədə sahiblik bildirir.
+81|синонимы — sinonimlər.|Məsələn: красивый — прекрасный (gözəl — qəşəng).
+82|Обозначает предмет и отвечает на вопросы Кто? Что? — əşya/varlıq bildirir, Kim? Nə? suallarına cavab verir.|İsim predmet, şəxs, canlı və anlayış adlarını bildirir.
+83|Варианты в исходнике не указаны — cavab variantları mənbədə yoxdur.|Dəqiq seçim üçün cavab variantları lazımdır.
+84|Кого? Чего? — Kimin? Nəyin?|Bu halın rus dilində sualları “Кого? Чего?”dur.
+85|6 падежей — 6 hal.|Rus dilində altı hal var.
+86|Варианты в исходнике не указаны — cavab variantları mənbədə yoxdur.|Dəqiq cavab üçün söz variantları lazımdır.
+87|лексикология — leksikologiya.|Leksikologiya söz ehtiyatını öyrənir.
+88|по осени — payızda.|Tam forma: “Цыплят по осени считают”.
+89|Варианты в исходнике не указаны — cavab variantları mənbədə yoxdur.|Atalar sözlərinin variantları təqdim edilməyib.
+90|ночь — gecə.|Qadın cinsində olub yumşaltma işarəsi ilə bitən isimlər III hallanmaya aiddir.
+91|стол — masa (nümunə).|Cansız isimlər “Что?” sualına cavab verir.
+92|Yeddi ölç, bir biç.|İş görməzdən əvvəl yaxşı düşünməyi tövsiyə edir.
+93|фонетика — fonetika.|Fonetika nitq səslərini öyrənir.
+94|книга — kitab (nümunə).|“Книга” cansız isimdir və “Что?” sualına cavab verir.
+95|его — onun.|“Его имя” — onun adı.
+96|свой — öz.|Cümlədə ünvan Fəridə aid olduğu üçün “свой” işlənir.
+97|Варианты в исходнике не указаны — cavab variantları mənbədə yoxdur.|Variantlar olmadan doğru fikri müəyyən etmək mümkün deyil.
+98|7 букв, 7 звуков — 7 hərf, 7 səs.|“Ъ” səs bildirmir, “Е” isə burada [йэ] kimi iki səs verir.
+99|Все мужского рода — hamısı kişi cinsindədir.|“Папа” kişi cinsində olan şəxs adıdır, sonu -а ilə bitsə də kişi cinsidir.
+100|бездельничать — boş-bekar gəzmək, avara qalmaq.|Bu frazeoloji ifadə heç nə etməmək mənasındadır.
+101|Мой друг помог мне с переводом. — Dostum mənə tərcümədə kömək etdi.|“Мой друг” — mənim dostum; “мне” — mənə.
+102|моя, она.|Qadın cinsli isimlər “моя”, “она” ilə uyğunlaşır.
+103|открытый — açıq.|Antonim əks mənalı sözdür.
+104|дети бегут — uşaqlar qaçırlar (nümunə).|Uşaqların qaçması sözün birbaşa, həqiqi mənasıdır.
+105|книга, мама, школа, девушка — kitab, ana, məktəb, qız (nümunə).|Bu isimlər “она” əvəzliyi ilə işlənir.
+106|неряха — səliqəsiz adam.|Bu söz kişi və qadın haqqında işlənə bilər.
+107|красный цветок — qırmızı çiçək.|“Цветок” kişi cinsindədir, ona görə “красный” işlənir.
+108|морфология — morfologiya.|Morfologiya nitq hissələrini öyrənir.
+109|Часть речи, которая обозначает предмет и отвечает на вопросы Кто? Что? — əşya/varlıq bildirən və Kim? Nə? suallarına cavab verən nitq hissəsidir.|İsim şəxs, əşya, canlı və anlayış adlarını bildirir.
+110|Он доктор. — O, həkimdir.|“Брат” kişi cinsindədir, ona görə “он” işlənir.
+111|общего рода — ümumi cins.|Belə isimlər cinsinə görə dəyişmədən hər iki cinsdən olan şəxsə aid ola bilər.
+112|сильный — güclü.|“Слабый” və “сильный” əks mənalıdır.
+113|Кто? Что? — Kim? Nə?|Canlılara “Кто?”, cansızlara “Что?” sualı verilir.
+114|карандаш — karandaş.|Karandaş cansız əşyadır və “Что?” sualına cavab verir.
+115|словарный состав языка — dilin lüğət tərkibini.|Leksika dilin söz ehtiyatıdır.
+116|Where do you live?|“Где” — harada; “ты живёшь” — sən yaşayırsan.
+117|10 — десять.|Məktəb qrammatikasında 10 nitq hissəsi ayrılır.
+118|What is your favorite movie?|“Какой” — hansı; “твой любимый фильм” — sənin sevimli filmin.
+119|плакса — ağlağan (adam).|Bu söz həm oğlan, həm də qız haqqında işlənə bilər.
+120|мягкая подушка — yumşaq yastıq.|Yastığın yumşaq olması sözün birbaşa mənasıdır.`.split("\n").forEach(l=>{const p=l.split("|");H[p[0]]=[p[1],p[2]]});
+const T={};`1|Düzgün variantı seçin: “Rəssam ... şəkil.”
+2|Artıq olan sözü tapın: may, dekabr, yaz, sentyabr, iyul, mart.
+3|Canlı varlığı bildirən ismi göstərin.
+4|Lazımi sualı əlavə edin: “... bu qələmdir?”
+5|“Danuşmaq” sözünün antonimini tapın.
+6|“Письмо” (məktub) isim sözünün cinsini göstərin.
+7|“Шампунь” sözünün cinsini göstərin.
+8|Sözün hansı hissəsi yeni söz yaratmır, yalnız onun formasını dəyişir?
+9|Hansı sözdə sıfır sonluq var?
+10|Hansı sözdə səslərin sayı hərflərin sayından çoxdur?
+11|Bütün samit səsləri yumşaq olan sözü göstərin.
+12|“Сбор” sözündə fərqləndirilmiş hərfin yerində hansı səs tələffüz olunur (cingilti ləşmə)?
+13|Leksikologiya nəyi öyrənir?
+14|Bir mənası olan sözlər necə adlanır?
+15|Bir neçə mənası olan sözlər necə adlanır?
+16|Təkmənalı sözləri seçin.
+17|Çoxmənalı sözləri seçin.
+18|Səslənməsi fərqli, mənacə bir-birinə zidd olan sözlər necə adlanır?
+19|Morfologiya nəyi öyrənir?
+21|Bu sözlər hansı suala cavab verir: ayı, karandaş, qarğa, siçan, novruzgülü?
+22|Rus əlifbasında neçə hərf var?
+23|Antonimləri tapın.
+24|Rus dilində neçə isim hallanma tipi var?
+25|Düzgün cavabı seçin: ... qadın, quş, hava?
+26|“Конь” sözünün hallanma tipini müəyyən edin.
+27|İsim hansı halda heç vaxt qoşma/ön sözlə işlənmir?
+28|Əgər isim insanları və ya heyvanları bildirirsə, hansı suala cavab verir?
+29|Atalar sözünü tamamlayın: “Bir əsr yaşa, bir əsr ... .”
+30|Səslərin sayı hərflərin sayından az olan sözü tapın.
+31|İsim hansı halda həmişə ön sözlə işlənir?
+32|Hansı sözdə Ю hərfi iki səs bildirir?
+33|“Arıq” sözünün antonimini tapın:
+34|“Dünyanın o başında”, “dodaqlarını büzək” ifadələri nədir?
+35|“Варенье” sözündə neçə səs var?
+36|Yalnız canlı varlıqları bildirən isimlərin sadalandığı sıranı göstərin.
+37|Qadın cinsinə aid olan sözü göstərin.
+38|Hansı sözdə bütün samitlər yumşaqdır?
+39|Canlı varlığı bildirən ismi göstərin.
+40|I hallanmaya aid olan ismi göstərin.
+41|Ümumiyyətlə neçə nitq hissəsi var?
+42|Nitq hissələrini hansı bölmə öyrənir?
+43|Orta cinsli isimlərlə hansı sözləri işlətmək olar?
+44|Fonetika nəyi öyrənir?
+45|Hansı hərf iki səs bildirir?
+46|Köməkçi nitq hissələrini göstərin: 1) nida; 2) feil; 3) bağlayıcı; 4) ön söz; 5) ədat.
+47|Cansız varlığı bildirən ismi göstərin.
+48|“Ucuz” sözünün antonimi.
+49|Səhvi göstərin.
+50|“Siz kitab oxumagı sevirsiniz?” cümləsinin düzgün tərcümə variantını seçin.
+51|Atalar sözünü tamamlayın: “Əziyyət olmadan ... də olmaz.”
+52|“Axilles dabanı” nə deməkdir?
+53|“İt hürər, karvan keçər” rus atalar sözü Azərbaycan dilində necə səslənir?
+54|“Dostlarımla vaxt keçirməyi xoşlayıram” cümləsinin düzgün tərcüməsini seçin.
+55|Söz və dilin lüğət tərkibinin öyrənildiyi dilşünaslıq bölməsi necə adlanır?
+56|Sadalanan isimlərdən hansı ümumi cinsli isimdir?
+57|Əgər isim həm kişi, həm də qadın cinsinə aid edilə bilirsə, bu isim necə adlanır?
+58|Səhvi tapın.
+59|İsimlərdən hansının cinsi yoxdur?
+60|Qadın cinsli isimlərlə hansı sözləri işlətmək olar?
+61|Düzgün variantı müəyyən edin: добрый (gün, ruh, səhər).
+62|Hansı hal “Кого? Чего?” suallarına cavab verir?
+63|Hansı söz II hallanmaya aiddir?
+64|Orta cinsli isimlərlə hansı sözləri işlətmək olar?
+65|Hansı söz ümumi cinsə aiddir?
+66|Kişi cinsli ismi göstərin.
+67|“Mən səhər saat yeddidə oyanıram” cümləsinin düzgün tərcüməsini seçin.
+68|“Boş” sözünün uyğun antonimini seçin.
+69|“Həkim” sözünün sinonimi.
+70|Məcazi mənada işlənmiş söz birləşməsini göstərin.
+71|Düzgün variantı seçin: “Müəllim uşaqları ... .”
+72|Yalnız təkdə işlənən sözü seçin.
+73|Neçə sait səs var?
+74|“Dostlar teatrdan çıxdılar” cümləsinin düzgün tərcüməsini tapın.
+75|İsmin hansı xüsusiyyəti yoxdur?
+76|“Ata məni vağzalda qarşıladı” cümləsində fərqləndirilmiş sözlərə uyğun sualı seçin.
+77|Cansız isimlər hansı suala cavab verir?
+78|Hansı variantda yalnız cəmdə işlənən isim var?
+79|İsmi seçin.
+80|Düzgün variantı seçin: “Axşam ... boş vaxtı var?”
+81|Eyni nitq hissəsinə aid, səslənməsi fərqli, mənacə yaxın sözlər necə adlanır?
+82|İsmi digər nitq hissələrindən nə fərqləndirir?
+83|Hansı sözdə bütün samitlər sərtdir?
+84|Yiyəlik hal hansı suala cavab verir?
+85|Rus dilində neçə hal var?
+86|Hansı sözdə “и” hərfi yazılır?
+87|Dilin lüğət tərkibini hansı bölmə öyrənir?
+88|Atalar sözünü tamamlayın: “Cücələri ... sayarlar.”
+89|Hansı atalar sözündə antonimlər yoxdur?
+90|Hansı söz III hallanmaya aiddir?
+91|“Что?” suala cavab verən sözü göstərin.
+92|“Yeddi dəfə ölç, bir dəfə kəs” rus atalar sözü Azərbaycan dilində necə deyilir?
+93|Nitq səslərinin öyrənildiyi dilçilik bölməsi necə adlanır?
+94|“Что?” suala cavab verən sözü göstərin.
+95|Düzgün variantı seçin: “Mən ... adını xatırladım.”
+96|Düzgün variantı seçin: “Fərid ... yeni ünvanını bilir?”
+97|Düzgün fikri seçin.
+98|“Разъезд” sözündə neçə hərf və neçə səs olduğunu müəyyən edin.
+99|“Стол, путь, папа, тюль, шампунь, рояль” isimlərinin cinsini müəyyən edin.
+100|“Бить баклуши” ifadəsi nə deməkdir?
+101|Düzgün variantı seçin: “... dost ... tərcümədə kömək etdi.”
+102|Qadın cinsli isimlərlə hansı sözləri işlətmək olar?
+103|“Bağlı” sözünün antonimi nədir?
+104|“Бегут” (qaçırlar/axırlar) sözü hansı söz birləşməsində həqiqi mənada işlənib?
+105|Qadın cinsli isimlərdən ibarət sıranı göstərin.
+106|Ümumi cinsli ismi göstərin.
+107|Düzgün variantı müəyyən edin: qırmızı (çiçək, maşın, palto).
+108|Nitq hissələrini hansı bölmə öyrənir?
+109|İsim nədir?
+110|Cümləni tamamlayın: “Qardaşım xəstəxanada işləyir. ... həkimdir.”
+111|Əgər isim həm kişi, həm də qadın cinsinə aid edilə bilirsə, necə adlanır?
+112|“Zəif” sözünün uyğun antonimini seçin.
+113|İsim hansı suallara cavab verir?
+114|Cansız varlığı bildirən ismi göstərin.
+115|Leksika nəyi öyrənir?
+116|“Sən harada yaşayırsan?” cümləsinin düzgün tərcüməsini müəyyən edin.
+117|Ümumiyyətlə neçə nitq hissəsi var?
+118|“Sənin sevimli filmin hansıdır?” cümləsinin düzgün tərcüməsini seçin.
+119|Ümumi cinsli ismi göstərin.
+120|“Мягкий” (yumşaq) sözü hansı variantda həqiqi mənada işlənib?`.split("\n").forEach(l=>{const i=l.indexOf("|");T[l.slice(0,i)]=l.slice(i+1)});
+const app=document.getElementById("app");let S,cur,AC;
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function snd(ok){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;(ok?[660,880]:[220,150]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?"sine":"sawtooth";o.frequency.value=f;g.gain.setValueAtTime(.18,t+i*.14);g.gain.exponentialRampToValueAtTime(.001,t+i*.14+.25);o.connect(g);g.connect(AC.destination);o.start(t+i*.14);o.stop(t+i*.14+.26)})}catch(e){}}
+function start(){cur=0;S=R.map(r=>({ord:sh(r.o),sel:null,hint:false}));draw()}
+function draw(){const r=R[cur],s=S[cur],done=S.filter(x=>x.sel!==null).length;
+app.innerHTML=`<div class="top"><span>Sual № ${r.n} (${cur+1} / ${R.length})</span><span>Cavablandı: ${done}</span></div>
+<div class="bar"><i style="width:${(cur+1)/R.length*100}%"></i></div>
+<div class="card"><p class="q">${r.q}</p><p class="tr">Tərcümə: ${T[r.n]||""}</p>
+${s.ord.map(o=>{let c="";if(s.sel!==null){if(o===r.c)c="ok";else if(o===s.sel)c="er"}else if(s.hint&&o===r.c)c="hl";return `<button class="opt ${c}" ${s.sel!==null?"disabled":""} data-o="${o.replace(/"/g,"&quot;")}">${o}</button>`}).join("")}
+<div class="hint" id="h">${s.hint?`<b>📄 Cavab:</b> ${H[r.n]?H[r.n][0]:r.c}<br><small><b>İzah:</b> ${H[r.n]?H[r.n][1]:""}</small>${r.h&&r.h.startsWith("Sənəddə variantlar")?`<br><small><i>${r.h} Testdəki düzgün cavab: ${r.c}</i></small>`:""}`:`<b>💡 İpucu</b> — sənəddəki cavabı görmək üçün toxun`}</div></div>
+<div class="nav"><button class="btn" id="pv" ${cur?"":"disabled"}>← Əvvəlki</button>${cur<R.length-1?`<button class="btn p" id="nx">Növbəti →</button>`:`<button class="btn p" id="fn">Nəticəni göstər</button>`}</div>
+<div class="dots">${R.map((x,i)=>`<span class="${S[i].sel===null?"":S[i].sel===x.c?"d1":"d0"} ${i===cur?"cur":""}" data-i="${i}">${x.n}</span>`).join("")}</div>
+<div class="nav"><button class="btn" id="fe">Testi bitir</button></div>`;
+app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{s.sel=b.dataset.o;snd(s.sel===r.c);draw()});
+document.getElementById("h").onclick=()=>{s.hint=true;draw()};
+document.getElementById("pv").onclick=()=>{cur--;draw()};
+const nx=document.getElementById("nx");if(nx)nx.onclick=()=>{cur++;draw()};
+const fn=document.getElementById("fn");if(fn)fn.onclick=res;
+document.getElementById("fe").onclick=res;
+app.querySelectorAll(".dots span").forEach(d=>d.onclick=()=>{cur=+d.dataset.i;draw()})}
+function res(){let ok=0,bad=[];R.forEach((r,i)=>{const s=S[i].sel;if(s===r.c)ok++;else bad.push({r,s})});
+const sk=bad.filter(b=>b.s===null).length;
+app.innerHTML=`<div class="card"><h2 style="text-align:center;margin:0">Nəticə</h2><div class="score">${ok} / ${R.length}</div>
+<p style="text-align:center;color:var(--mu)">Düzgün: ${ok} • Səhv: ${bad.length-sk} • Cavabsız: ${sk} • ${Math.round(ok/R.length*100)}%</p>
+<h3>${bad.length?"Səhvlər (sıra ilə):":"Əla! Heç bir səhv yoxdur 🎉"}</h3>
+${bad.map(b=>`<div class="err"><b>№${b.r.n}. ${b.r.q}</b><br><small>Sizin cavab:</small> ${b.s===null?"<i>cavablandırılmayıb</i>":b.s}<br><small>Düzgün cavab:</small> <b style="color:var(--ok)">${b.r.c}</b></div>`).join("")}
+<div class="nav"><button class="btn" id="bk">← Suallara qayıt</button><button class="btn p" id="rs">Yenidən başla</button></div></div>`;
+document.getElementById("bk").onclick=draw;document.getElementById("rs").onclick=start}
+start();
+</script></body></html>
